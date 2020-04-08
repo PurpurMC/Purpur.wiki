@@ -1,0 +1,1 @@
+Our main presence is on Discord. You can use the following link to join it. https://discord.gg/mtAAnKK
