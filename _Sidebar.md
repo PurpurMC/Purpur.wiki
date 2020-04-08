@@ -1,15 +1,9 @@
 ### Quick Links
-[Configuration](Configuration)  
-<ul>
-	<li style="list-style-type: none">Details various config settings exposed by Purpur</li>
-</ul>
+* [Configuration](Configuration)  
+	* Details various config settings exposed by Purpur
 
-[Permissions](Permissions)  
-<ul>
-	<li style="list-style-type: none">Details all the permissions added by Purpur</li>
-</ul>
+* [Permissions](Permissions)  
+	* Details all the permissions added by Purpur
 
-[Biomes.yml](Biomes)  
-<ul>
-	<li style="list-style-type: none">Details the biome specific options found in biomes.yml</li>
-</ul>  
+* [Biomes.yml](Biomes)  
+	* Details the biome specific options found in biomes.yml
