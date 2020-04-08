@@ -1,7 +1,7 @@
 This page details the various configuration settings exposed by Purpur in the purpur.yml file.
 
-* [Global Settings](# Global-Settings)
-* [World Settings](# World-Settings)
+* [Global Settings](#Global-Settings)
+* [World Settings](#World-Settings)
 
 If you are looking for details on biome specific settings found in [biomes.yml](biomes).
 
