@@ -586,7 +586,7 @@ lagging-threshold:
 ## mobs
 
 <details>
-<caption>mobs</caption>
+<summary>mobs</summary>
 
 * bat
     * ridable
