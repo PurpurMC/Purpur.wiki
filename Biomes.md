@@ -1,6 +1,6 @@
 This page details the biome specific options found in biomes.yml
 
-###spawn-data
+### spawn-data
 Spawn data is a map of key->value pairs for each entity and it’s natural spawn settings per biome. The value consists of 3 integers representing the weight, minimum group, and maximum group.
 
 Weight represents the chance the entity has to spawn. It’s not really a percent chance, it’s the number of chances this entity gets in the rng roll. Take the ocean biome, for example. If you add up all the weights for all the entities you get a total of 540. Enderman has a weight of 10 here, so it gets 10/540 chance of winning the rng roll.

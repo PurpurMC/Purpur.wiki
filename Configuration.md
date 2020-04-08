@@ -1,7 +1,7 @@
 This page details the various configuration settings exposed by Purpur in the purpur.yml file.
 
-* [Global Settings](#Global-Settings)
-* [World Settings](#World-Settings)
+* [Global Settings](# Global-Settings)
+* [World Settings](# World-Settings)
 
 If you are looking for details on biome specific settings found in [biomes.yml](biomes).
 
@@ -19,27 +19,27 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 | ----------- |
 | Configuration values change frequently at times. It is possible for the information here to be incomplete. If you cannot find what you’re looking for or think something may be wrong, Contact us through our [Discord](https://discord.gg/mtAAnKK) server. |
 
-#Global Settings
+# Global Settings
 
 
 Global settings affect all worlds on the server as well as the core server
 functionality itself.
 
-##verbose
+## verbose
 
 * **default**: false
 * **description**: Sets whether the server should dump all configuration values to the server log on startup
 
-##config-version
+## config-version
 
 * **Do not change this for any reason!** This is used internally to help automatically update your config
 
-##use-alternate-keepalive
+## use-alternate-keepalive
 
 * **default**: false
 * **description**: Uses a different approach to keepalive ping timeouts. Enabling this sends a keepalive packet once per second to a player, and only kicks for timeout if none of them were responded to in 30 seconds. Responding to any of them in any order will keep the player connected. AKA, it won't kick your players because 1 packet gets dropped somewhere along the lines
 
-##tps-catchup
+## tps-catchup
 
 * **default**: true
 * **description**: Control tps catch-up
@@ -48,7 +48,7 @@ functionality itself.
 | ----------- |
 | TPS catchup makes your server tick faster than 20 TPS after any period of time that below 20. This is an attempt at keeping the average TPS as close to 20 as possible, but does come with its own set of side effects |
 
-##dont-send-useless-entity-packets
+## dont-send-useless-entity-packets
 
 * **default**: false
 * **description**: Skips sending relative move packets for entities that didn't really move
@@ -57,7 +57,7 @@ functionality itself.
 | ----------- |
 | The `dont-send-useless-entity-packets` option is highly experimental! Only enable this if you are feeling brave. |
 
-##fix-item-position-desync
+## fix-item-position-desync
 
 * **default**: false
 * **description**: Update item positions according to the rounding the client does
@@ -70,17 +70,17 @@ lagging-threshold:
 * **default**: 19.0
 * **description**: Purpur keeps track of when it is lagging in order to have the ability to change behaviors accordingly. This value is that threshold when you want to consider the server to be lagging. Right now this is only used for mob.villager.brain-ticks setting
 
-##upnp-port-forwarding
+## upnp-port-forwarding
 
 * **default**: false
 * **description**: Attempt to automatically port forward using UPnP
 
-##recalculate-perms-on-world-change
+## recalculate-perms-on-world-change
 
 * **default**: true
 * **description**: When a player changes worlds the server recalculates their permissions and resends their available commands
 
-##logger
+## logger
 
 * suppress-unknown-attribute-warnings
     - **default**: false
@@ -94,7 +94,7 @@ lagging-threshold:
     - **default**: false
     - **description**: Suppress errors about world gen unable to deserialize unknown features
 
-##packet-limiter
+## packet-limiter
 
 * packets-per-second
     - **default**: 250
@@ -118,7 +118,7 @@ lagging-threshold:
 | -------- |
 | Enchantment level lore is rendered client side. Levels above 11 do not have a lang entry in the locale file. Use a resource pack to overcome this. |
 
-##blocks
+## blocks
 
 * barrel
     * six-rows
@@ -160,17 +160,17 @@ lagging-threshold:
         - **default**: false
         - **description**: Slime blocks should not be movable by pistons
 
-##timings
+## timings
 
 * url
     - **default**: "https://timings.pl3x.net"
     - **description**: The server where timing reports are posted to. To use Aikar's timings server use "http://timings.aikar.co"
 
-#World Settings
+# World Settings
 
 World settings are on a per-world basis. The child-node `default` is used for all worlds that do not have their own specific settings
 
-##blocks
+## blocks
 
 * bamboo
     * max-height:
@@ -369,7 +369,7 @@ World settings are on a per-world basis. The child-node `default` is used for al
     </tbody>
 </table>
 
-##gameplay-mechanics
+## gameplay-mechanics
 
 * disable-drops-on-cramming-death
     - **default**: false
@@ -567,7 +567,7 @@ World settings are on a per-world basis. The child-node `default` is used for al
             - **default**: 0
             - **description**: How much damage to deal to the elytra when trident riptide boost activates
 
-##mobs
+## mobs
 
 * bat
     * ridable
