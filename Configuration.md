@@ -21,9 +21,11 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 # Global Settings
 
+<details>
+    <summary>
+        Global settings affect all worlds on the server as well as the core server functionality itself.
+    </summary>
 
-Global settings affect all worlds on the server as well as the core server
-functionality itself.
 
 ## verbose
 
@@ -165,12 +167,19 @@ lagging-threshold:
 * url
     - **default**: "https://timings.pl3x.net"
     - **description**: The server where timing reports are posted to. To use Aikar's timings server use "http://timings.aikar.co"
+</details>
 
 # World Settings
 
-World settings are on a per-world basis. The child-node `default` is used for all worlds that do not have their own specific settings
+<details>
+    <summary>
+        World settings are on a per-world basis. The child-node <code>default</code> is used for all worlds that do not have their own specific settings
+    </summary>
 
 ## blocks
+
+<details>
+<summary>blocks</summary>
 
 * bamboo
     * max-height:
@@ -369,7 +378,12 @@ World settings are on a per-world basis. The child-node `default` is used for al
     </tbody>
 </table>
 
+</details>
+
 ## gameplay-mechanics
+
+<details>
+<summary>gameplay-mechanics</summary>
 
 * disable-drops-on-cramming-death
     - **default**: false
@@ -567,7 +581,12 @@ World settings are on a per-world basis. The child-node `default` is used for al
             - **default**: 0
             - **description**: How much damage to deal to the elytra when trident riptide boost activates
 
+</details>
+
 ## mobs
+
+<details>
+<caption>mobs</caption>
 
 * bat
     * ridable
@@ -1497,3 +1516,7 @@ World settings are on a per-world basis. The child-node `default` is used for al
         * try-existing-chickens
             - **default**: true
             - **description**: Scan for existing chickens to spawn on
+
+</details>
+
+</details>
