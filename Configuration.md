@@ -15,7 +15,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 
 
-| **Warning** |
+| ⚠️**Warning**⚠️ |
 | ----------- |
 | Configuration values change frequently at times. It is possible for the information here to be incomplete. If you cannot find what you’re looking for or think something may be wrong, Contact us through our [Discord](https://discord.gg/mtAAnKK) server. |
 
@@ -46,7 +46,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * **default**: true
 * **description**: Control tps catch-up
 
-| **Note** |
+| 📝**Note** |
 | ----------- |
 | TPS catchup makes your server tick faster than 20 TPS after any period of time that below 20. This is an attempt at keeping the average TPS as close to 20 as possible, but does come with its own set of side effects |
 
@@ -55,7 +55,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * **default**: false
 * **description**: Skips sending relative move packets for entities that didn't really move
 
-| **Warning** |
+| ⚠️**Warning**⚠️ |
 | ----------- |
 | The `dont-send-useless-entity-packets` option is highly experimental! Only enable this if you are feeling brave. |
 
@@ -64,7 +64,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * **default**: false
 * **description**: Update item positions according to the rounding the client does
 
-| **Warning** |
+| ⚠️**Warning**⚠️ |
 | ----------- |
 | The `fix-item-position-desync` option is highly experimental! Only enable this if you are feeling brave |
 
@@ -115,7 +115,7 @@ lagging-threshold:
             - **default**: 1 through 5
             - **description**: Maximum level the enchantment can be  
 
-| **Note** |
+| 📝**Note** |
 | -------- |
 | Enchantment level lore is rendered client side. Levels above 11 do not have a lang entry in the locale file. Use a resource pack to overcome this. |
 
@@ -137,19 +137,19 @@ lagging-threshold:
 <table>
     <thead>
         <tr>
-            <th>Note</th>
+            <th>📝Note</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td>Enderchest row permissions: 
                 <ul>
-                    <li style="list-style-type: none">purpur.enderchest.rows.six</li>
-                    <li style="list-style-type: none">purpur.enderchest.rows.five</li>
-                    <li style="list-style-type: none">purpur.enderchest.rows.four</li>
-                    <li style="list-style-type: none">purpur.enderchest.rows.three</li>
-                    <li style="list-style-type: none">purpur.enderchest.rows.two</li>
-                    <li style="list-style-type: none">purpur.enderchest.rows.one</li>
+                    <li style="list-style-type: none"><code> purpur.enderchest.rows.six </code></li>
+                    <li style="list-style-type: none"><code> purpur.enderchest.rows.five </code></li>
+                    <li style="list-style-type: none"><code> purpur.enderchest.rows.four </code></li>
+                    <li style="list-style-type: none"><code> purpur.enderchest.rows.three </code></li>
+                    <li style="list-style-type: none"><code> purpur.enderchest.rows.two </code></li>
+                    <li style="list-style-type: none"><code> purpur.enderchest.rows.one </code></li>
                 </ul>
             </td>
         </tr>
@@ -358,7 +358,7 @@ lagging-threshold:
 <table>
     <thead>
         <tr>
-            <th>Note</th>
+            <th>📝Note</th>
         </tr>
     </thead>
     <tbody>
@@ -450,7 +450,7 @@ lagging-threshold:
 <table>
     <thead>
         <tr>
-            <th>Note</th>
+            <th>📝Note</th>
         </tr>
     </thead>
     <tbody>
@@ -491,7 +491,7 @@ lagging-threshold:
 <table>
     <thead>
         <tr>
-            <th>Note</th>
+            <th>📝Note</th>
         </tr>
     </thead>
     <tbody>
@@ -510,7 +510,7 @@ lagging-threshold:
     </tbody>
 </table>
 
-| **Warning** |
+| ⚠️**Warning**⚠️ |
 | ----------- |
 | These item immune lists can cause client desync issues, such as invisible items on the ground! There is nothing I can do about that from the server side, but I have patched this in my client mod, [PurpurClient](https://ci.pl3x.net/job/PurpurClient/), starting with build #12. |
 

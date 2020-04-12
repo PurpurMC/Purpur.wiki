@@ -9,6 +9,6 @@ There are still other rules to be met before a mob is spawned. Each entity has t
 
 The minimum and maximum group values are exactly as they sound. It is the number of mobs of this type that will spawn from this attempt.
 
-| **Note** |
+| 📝**Note** |
 | ----------- |
 | The default `biomes.yml` file matches perfectly with the vanilla gameplay. If you find something not right, please let me know on Discord. |
