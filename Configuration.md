@@ -578,7 +578,7 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 
 ### controllable-minecarts
 * enabled
-    - **default**: true
+    - **default**: false
     - **description**: Whether minecarts can be controlled with WASD when not on rails
 
 * place-anywhere
