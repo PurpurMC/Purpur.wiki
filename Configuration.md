@@ -38,19 +38,6 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
     </li>
 </ul>
 
-<ul>
-    <li>
-    <details>
-    <summary>packet-limiter</summary>
-
-* [packets-per-second](#packets-per-second)
-* [packet-spam-interval](#packet-spam-interval)
-* [kick-message](#kick-message)
-
-    </details>
-    </li>
-</ul>
-
 * [enchantment](#enchantment)
 * [blocks](#blocks)
 * [timings](#timings)
@@ -260,20 +247,6 @@ lagging-threshold:
 ###  suppress-world-gen-feature-deserialization-errors
 - **default**: false
 - **description**: Suppress errors about world gen unable to deserialize unknown features
-
-## packet-limiter
-
-###  packets-per-second
-- **default**: 250
-- **description**: Maximum allowed packets per second
-
-###  packet-spam-interval
-- **default**: 10.0
-- **description**: How long (in seconds) to track packets for
-
-###  kick-message
-- **default**: "Sent too many packets"
-- **description**: The message player sees when being kicked from packet limiter
 
 ###  enchantment
 * \<enchantment id>
