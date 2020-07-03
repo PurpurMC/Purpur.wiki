@@ -1198,6 +1198,46 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * fire-time
         - **default**: 8
         - **description**: Number of seconds an entity is set on fire when hit by flames
+* spawn
+    * delay
+        * min
+            - **default**: 1200
+            - **description**: Minimum time (in ticks) between spawn attempts (globally)
+        * max
+            - **default**: 2400
+            - **description**: Maximum time (in ticks) between spawn attempts (globally)
+    * min-sky-darkness
+        - **default**: 5
+        - **description**: The amount of darkness in the sky (5 is dark enough for thunderstorms, but not regular rain)
+    * only-above-sea-level
+        - **default**: true
+        - **description**: Only spawn on players above sea level
+    * only-with-visible-sky
+        - **default**: true
+        - **description**: Only spawn on players that have visible sky above them
+    * local-difficulty-chance
+        - **default**: 3.0
+        - **description**: Local difficulty must be greater than a random value chosen between 0.0 and this value
+    * min-time-since-slept
+        - **default**: 72000
+        - **description**: Minimum number of ticks since the player has last slept before spawning
+    * overhead
+        * min
+            - **default**: 20
+            - **description**: Minimum number of blocks to spawn at above players head
+        * max
+            - **default**: 35
+            - **description**: Maximum number of blocks to spawn at above players head
+        * radius
+            - **default**: 10
+            - **description**: Radius of blocks to spawn at above players head
+    * per-attempt
+        * min
+            - **default**: 1
+            - **description**: Minimum number of phantoms to spawn per attempt
+        * max
+            - **default**: -1
+            - **description**: Maximum number of phantoms to spawn per attempt (Use -1 to base this off of world difficulty)
 
 ### pig
 * ridable
