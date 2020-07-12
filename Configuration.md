@@ -10,7 +10,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 * [Paper Configuration (paper.yml)](https://paper.readthedocs.io/en/latest/server/configuration.html)
 
-Last updated for Purpur #651
+Last updated for Purpur #653
 
 # Table of Contents
 
@@ -209,6 +209,7 @@ Last updated for Purpur #651
 * [save-projectiles-to-disk](#save-projectiles-to-disk)
 * [trident-loyalty-void-return-height](#trident-loyalty-void-return-height)
 * [void-damage-height](#void-damage-height)
+* [entity-lifespan](#entity-lifespan)
 * [silk-touch](#silk-touch)
 * [boat](#boat)
 * [armorstand](#armorstand)
@@ -2066,6 +2067,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 ### void-damage-height
 - **default**: -64.0
 - **description**: Lower limit where void damage starts to happen
+
+### entity-lifespan
+- **default**: 0
+- **description**: Disabled by default (0), Amount of ticks an entity will live before disappearing
 
 ### silk-touch
 
