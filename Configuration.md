@@ -10,7 +10,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 * [Paper Configuration (paper.yml)](https://paper.readthedocs.io/en/latest/server/configuration.html)
 
-Last updated for Purpur #653
+Last updated for Purpur #655
 
 # Table of Contents
 
@@ -203,6 +203,7 @@ Last updated for Purpur #653
 
 * [use-better-mending](#use-better-mending)
 * [disable-drops-on-cramming-death](#disable-drops-on-cramming-death)
+* [teleport-if-outside-border](#teleport-if-outside-border)
 * [entities-pick-up-loot-bypass-mob-griefing](#entities-pick-up-loot-bypass-mob-griefing)
 * [fix-climbing-bypassing-cramming-rule](#fix-climbing-bypassing-cramming-rule)
 * [milk-cures-bad-omen](#milk-cures-bad-omen)
@@ -2043,6 +2044,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 ### disable-drops-on-cramming-death
 - **default**: false
 - **description**: Stops entities from dropping loot on death, if killed by cramming gamerule
+
+### teleport-if-outside-border
+- **default**: false
+- **description**: Teleports you to spawn if you somehow get outside the world border
 
 ### entities-pick-up-loot-bypass-mob-griefing
 - **default**: false
