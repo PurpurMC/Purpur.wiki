@@ -10,7 +10,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 * [Paper Configuration (paper.yml)](https://paper.readthedocs.io/en/latest/server/configuration.html)
 
-Last updated for Purpur #657
+Last updated for Purpur #658
 
 # Table of Contents
 
@@ -43,6 +43,8 @@ Last updated for Purpur #657
 * [logger](#logger)
     * [suppress-ignored-advancement-warnings](#suppress-ignored-advancement-warnings)
     * [suppress-init-legacy-material-errors](#suppress-init-legacy-material-errors)
+* [seed](#seed)
+    * [end-spike](#end-spike)
 
 </details>
 
@@ -362,6 +364,12 @@ Global settings affect all worlds on the server as well as the core server funct
 ### suppress-ignored-advancement-warnings
 - **default**: false
 - **description**: Suppress warnings about unknown attributes in console and logs
+
+## seed
+
+### end-spike
+- **default**: -1
+- **description**: The default value is `-1` for "use the world seed". anything not -1 will be a custom seed. it can accept any Integer value (-2147483648 to 2147483647)
 
 # World Settings
 
