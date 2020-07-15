@@ -2046,7 +2046,7 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 
 ### entities-pick-up-loot-bypass-mob-griefing
 - **default**: false
-- **description**: 
+- **description**: Mobs that can pick up loot will continue to pick up loot even if the `mobGriefing` gamerule is disabled
 
 ### fix-climbing-bypassing-cramming-rule
 - **default**: false
