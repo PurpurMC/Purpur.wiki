@@ -2070,7 +2070,7 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 
 ### entity-lifespan
 - **default**: 0
-- **description**: Disabled by default (0), Amount of ticks an entity will live before disappearing
+- **description**: Disabled by default (0), Amount of ticks an entity will live before disappearing. Interacting with a player resets the timer
 
 ### silk-touch
 
