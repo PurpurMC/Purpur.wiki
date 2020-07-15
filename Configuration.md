@@ -10,7 +10,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 * [Paper Configuration (paper.yml)](https://paper.readthedocs.io/en/latest/server/configuration.html)
 
-Last updated for Purpur #656
+Last updated for Purpur #657
 
 # Table of Contents
 
@@ -29,6 +29,7 @@ Last updated for Purpur #656
 * [messages](#messages)
     * [afk-broadcast-away](#afk-broadcast-away)
     * [afk-broadcast-back](#afk-broadcast-back)
+    * [afk-tab-list-prefix](#afk-tab-list-prefix)
     * [ping-command-output](#ping-command-output)
     * [cannot-ride-mob](#cannot-ride-mob)
 * [blocks](#blocks)
@@ -299,6 +300,9 @@ Global settings affect all worlds on the server as well as the core server funct
 ### afk-broadcast-back
 * **default**: §e§o%s is no longer AFK
 * **description**: This is the message that gets broadcasted when a user is no longer AFK (must have `player-idle-timeout` set greater than 0 & [kick-if-idle](#kick-if-idle) set as true)
+### afk-tab-list-prefix
+* **default**: '[AFK] '
+* **description**: The prefix that shows up on the playerlist behind someone's name when they're AFK
 ### ping-command-output
 * **default**: §a%s's ping is %sms
 * **description**: Output when `/ping <user>` is run.
