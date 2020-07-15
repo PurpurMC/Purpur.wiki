@@ -10,7 +10,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 * [Paper Configuration (paper.yml)](https://paper.readthedocs.io/en/latest/server/configuration.html)
 
-Last updated for Purpur #655
+Last updated for Purpur #656
 
 # Table of Contents
 
@@ -101,6 +101,7 @@ Last updated for Purpur #655
 * [fox](#fox)
 * [giant](#giant)
 * [hoglin](#hoglin)
+* [squid](#squid)
 * [cat](#cat)
 * [villager](#villager)
 * [mule](#mule)
@@ -835,6 +836,11 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+
+### squid
+* immune-to-EAR
+    - **default**: true
+    - **description**: Makes this mob immune to EAR (Entity Activation Range)
 
 ### cat
 * ridable
