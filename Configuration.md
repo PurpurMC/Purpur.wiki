@@ -10,7 +10,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 * [Paper Configuration (paper.yml)](https://paper.readthedocs.io/en/latest/server/configuration.html)
 
-Last updated for Purpur #660
+Last updated for Purpur #688
 
 # Table of Contents
 
@@ -66,6 +66,7 @@ Last updated for Purpur #660
 * [bamboo](#bamboo)
 * [bed](#bed)
 * [farmland](#farmland)
+* [spawner](#spawner)
 
 </details>
     </li>
@@ -209,6 +210,7 @@ Last updated for Purpur #660
 * [use-better-mending](#use-better-mending)
 * [disable-drops-on-cramming-death](#disable-drops-on-cramming-death)
 * [teleport-if-outside-border](#teleport-if-outside-border)
+* [totem-of-undying-works-in-inventory](#totem-of-undying-works-in-inventory)
 * [entities-pick-up-loot-bypass-mob-griefing](#entities-pick-up-loot-bypass-mob-griefing)
 * [fix-climbing-bypassing-cramming-rule](#fix-climbing-bypassing-cramming-rule)
 * [milk-cures-bad-omen](#milk-cures-bad-omen)
@@ -472,6 +474,11 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     - **default**: false
     - **description**: Allow soil to moisten from water directly below it
 
+### spawner
+* deactivate-by-redstone
+    - **default**: false
+    - **description**: Allow spawners to be deactivated by redstone
+
 ## mobs
 
 ### ender_dragon
@@ -563,6 +570,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* johnny
+    * spawn-chance
+        - **default**: 0.0
+        - **description**: Percent chance (0.0 - 1.0) a vindicator named "Johnny" will spawn instead of a vindicator
 
 ### zombie_horse
 * ridable
@@ -679,6 +690,15 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * orbit-crystal-radius
     - **default**: 0.0
     - **description**: Radius which phantoms scan for crystals to orbit. Value of 0 disables feature
+* burn-in-light
+    - **default**: 0
+    - **description**: What light level the phantoms will burn at
+* burn-in-daylight
+    - **default**: true
+    - **description**: Whether phantoms burn in daylight or not
+* ignore-players-with-torch
+    - **default**: false
+    - **description**: Whether phantoms avoid players with a torch in their hand
 * spawn
     * min-sky-darkness
         - **default**: 5
@@ -899,6 +919,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * follow-emerald-blocks
     - **default**: false
     - **description**: Villagers will be tempted by emerald blocks and follow players holding them
+* can-breed
+    - **default**: true
+    - **description**: Whether villagers can breed or not
 * spawn-iron-golem
     * radius
         * **default**: 0
@@ -2071,6 +2094,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 ### teleport-if-outside-border
 - **default**: false
 - **description**: Teleports you to spawn if you somehow get outside the world border
+
+### totem-of-undying-works-in-inventory
+- **default**: false
+- **description**: Allows the totem of undying to work in your inventory, not just your offhand
 
 ### entities-pick-up-loot-bypass-mob-griefing
 - **default**: false
