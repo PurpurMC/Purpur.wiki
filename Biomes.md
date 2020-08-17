@@ -1,5 +1,8 @@
 This page details the biome specific options found in biomes.yml
 
+:bangbang: | This information is for historical archive. Mojang's data driven 1.16.2 replaces biomes.yml
+:---: | :---
+
 ### spawn-data
 Spawn data is a map of key->value pairs for each entity and it’s natural spawn settings per biome. The value consists of 3 integers representing the weight, minimum group, and maximum group.
 
