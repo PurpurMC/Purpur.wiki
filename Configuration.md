@@ -405,7 +405,7 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 ### respawn_anchor
 * explode
     - **default**: true
-    - **description**: Whether respawn anchors explode. Setting this to false just makes the bed blip out of existence
+    - **description**: Whether respawn anchors explode. Setting this to false just makes the respawn anchors blip out of existence
 
 * explosion-power
     - **default**: 5.0
