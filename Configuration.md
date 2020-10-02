@@ -189,6 +189,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [mob-spawning](#mob-spawning)
 * [raid-cooldown-seconds](#raid-cooldown-seconds)
 * [projectile-despawn-rates](#projectile-despawn-rates)
+* [entities-can-use-portals](#entities-can-use-portals)
 
 </details>
     </li>
@@ -201,17 +202,6 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 * [babies-are-ridable](#babies-are-ridable)
 * [untamed-tamables-are-ridable](#untamed-tamables-are-ridable)
-
-</details>
-    </li>
-</ul>
-
-<ul>
-    <li>
-<details>
-<summary>game-mechanics</summary>
-
-* [entities-can-use-portals](#entities-can-use-portals)
 
 </details>
     </li>
@@ -1160,6 +1150,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * try-existing-chickens
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
+* aggressive-towards-villager-when-lagging
+    - **default**: true
+    - **description**: disable to stop zombie aggressiveness towards villagers when lagging
 
 ### dolphin
 * ridable
@@ -1677,6 +1670,10 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
     - **default**: -1
     - **description**: The rate at which the projectile despawns. -1 means disabled
 
+### entities-can-use-portals
+- **default**: true
+- **description**: Set to false to stop entities from being able to use portals
+
 ## ridable-settings
 
 ### babies-are-ridable
@@ -1686,9 +1683,3 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 ### untamed-tamables-are-ridable
 - **default**: true
 - **description**: Set to false to stop untamed tamables from being ridable
-
-## game-mechanics
-
-### entities-can-use-portals
-- **default**: true
-- **description**: Set to false to stop entities from being able to use portals
