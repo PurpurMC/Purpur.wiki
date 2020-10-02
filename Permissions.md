@@ -33,7 +33,7 @@ By default **all** of these permissions are for OP users only. Any other users w
     - Players with this permission can place down a spawner cage and
     have the mob type restored to what it was when it was mined using silk touch.
 
-* **purpur.sign.click.opens.editor**
+* **purpur.sign.edit**
     - Allows players to open the sign editor when right clicking a sign
     while holding a sign.
 
