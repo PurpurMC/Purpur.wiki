@@ -10,8 +10,6 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 * [Paper Configuration (paper.yml)](https://paper.readthedocs.io/en/latest/server/configuration.html)
 
-Last updated for Purpur #688
-
 # Table of Contents
 
 <details>
@@ -38,6 +36,8 @@ Last updated for Purpur #688
     * [ender_chest](#ender_chest)
         * six-rows
         * use-permissions-for-rows
+    * [disable-mushroom-updates](#disable-mushroom-updates)
+    * [crying_obsidian](#crying_obsidian)
 * [timings](#timings)
     * [url](#url)
 * [logger](#logger)
@@ -46,6 +46,8 @@ Last updated for Purpur #688
 * [seed](#seed)
     * [end-spike](#end-spike)
     * [dungeon](#dungeon)
+* [entity](#entity)
+    * [enderman](#enderman)
 
 </details>
 
@@ -67,6 +69,9 @@ Last updated for Purpur #688
 * [bed](#bed)
 * [farmland](#farmland)
 * [spawner](#spawner)
+* [dispenser](#dispenser)
+* [anvil](#anvil)
+* [no-tick](#no-tick)
 
 </details>
     </li>
@@ -82,11 +87,11 @@ Last updated for Purpur #688
 * [endermite](#endermite)
 * [iron_golem](#iron_golem)
 * [trader_llama](#trader_llama)
-* [illusioner](#illusioner)
 * [mooshroom](#mooshroom)
 * [polar_bear](#polar_bear)
 * [vindicator](#vindicator)
 * [zombie_horse](#zombie_horse)
+* [wither](#wither)
 * [wither_skeleton](#wither_skeleton)
 * [zombie_villager](#zombie_villager)
 * [wandering_trader](#wandering_trader)
@@ -116,6 +121,7 @@ Last updated for Purpur #688
 * [shulker](#shulker)
 * [horse](#horse)
 * [piglin](#piglin)
+* [piglin_brute](#piglin_brute)
 * [skeleton](#skeleton)
 * [stray](#stray)
 * [panda](#panda)
@@ -129,74 +135,29 @@ Last updated for Purpur #688
 * [pig](#pig)
 * [witch](#witch)
 * [zombie](#zombie)
-
-<!-- 
+* [dolphin](#dolphin)
 * [bat](#bat)
 * [bee](#bee)
 * [blaze](#blaze)
 * [cat](#cat)
-* [cave_spider](#cave_spider)
-* [chicken](#chicken)
 * [cod](#cod)
-* [cow](#cow)
-* [creeper](#creeper)
-* [dolphin](#dolphin)
-* [donkey](#donkey)
-* [drowned](#drowned)
 * [elder_guardian](#elder_guardian)
-* [ender_dragon](#ender_dragon)
-* [enderman](#enderman)
-* [endermite](#endermite)
-* [evoker](#evoker)
-* [fox](#fox)
 * [ghast](#ghast)
-* [giant](#giant)
 * [guardian](#guardian)
-* [husk](#husk)
-* [horse](#horse)
 * [illusioner](#illusioner)
 * [iron_golem](#iron_golem)
 * [llama](#llama)
 * [trader_llama](#trader_llama)
 * [magma_cube](#magma_cube)
-* [mooshroom](#mooshroom)
-* [mule](#mule)
-* [ocelot](#ocelot)
-* [panda](#panda)
 * [parrot](#parrot)
-* [phantom](#phantom)
-* [pig](#pig)
-* [pillager](#pillager)
-* [polar_bear](#polar_bear)
 * [pufferfish](#pufferfish)
-* [rabbit](#rabbit)
-* [ravager](#ravager)
 * [salmon](#salmon)
-* [sheep](#sheep)
-* [shulker](#shulker)
-* [silverfish](#silverfish)
 * [skeleton](#skeleton)
-* [skeleton_horse](#skeleton_horse)
 * [slime](#slime)
-* [snow_golem](#snow_golem)
-* [spider](#spider)
-* [squid](#squid)
-* [stray](#stray)
 * [tropical_fish](#tropical_fish)
 * [turtle](#turtle)
 * [vex](#vex)
-* [villager](#villager)
-* [vindicator](#vindicator)
-* [wandering_trader](#wandering_trader)
-* [witch](#witch)
-* [wither](#wither)
-* [wither_skeleton](#wither_skeleton)
-* [wolf](#wolf)
-* [zombie](#zombie)
-* [zombie_horse](#zombie_horse)
-* [zombie_pigman](#zombie_pigman)
-* [zombie-villager](#zombie-villager) 
--->
+
 
 </details>
     </li>
@@ -225,6 +186,32 @@ Last updated for Purpur #688
 * [controllable-minecarts](#controllable-minecarts)
 * [item](#item)
 * [elytra](#elytra)
+* [mob-spawning](#mob-spawning)
+* [raid-cooldown-seconds](#raid-cooldown-seconds)
+* [projectile-despawn-rates](#projectile-despawn-rates)
+
+</details>
+    </li>
+</ul>
+
+<ul>
+    <li>
+<details>
+<summary>ridable-settings</summary>
+
+* [babies-are-ridable](#babies-are-ridable)
+* [untamed-tamables-are-ridable](#untamed-tamables-are-ridable)
+
+</details>
+    </li>
+</ul>
+
+<ul>
+    <li>
+<details>
+<summary>game-mechanics</summary>
+
+* [entities-can-use-portals](#entities-can-use-portals)
 
 </details>
     </li>
@@ -352,6 +339,15 @@ Global settings affect all worlds on the server as well as the core server funct
     </tbody>
 </table>
 
+### disable-mushroom-updates  
+- **default**: false
+- **description**: Stops the mushroom block from updating it's block state server side
+
+###  crying_obsidian
+* valid-for-portal-frame
+    - **default**: false
+    - **description**: Set to true to make it so you can create portals out of crying obsidian
+
 ## timings
 
 ### url
@@ -377,6 +373,13 @@ Global settings affect all worlds on the server as well as the core server funct
 ### dungeon
 - **default**: -1
 - **description**: The default value is `-1` for "use the world seed". anything not -1 will be a custom seed. it can accept any Integer value (-2147483648 to 2147483647)
+
+## entity
+
+### enderman
+* short-height
+    - **default**: false
+    - **description**: allows endermen to fit into 2 block tall spaces if enabled. Since client hitbox remains the same, you can still hit them in the head
 
 # World Settings
 
@@ -478,6 +481,20 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * deactivate-by-redstone
     - **default**: false
     - **description**: Allow spawners to be deactivated by redstone
+
+### dispenser
+* place-anvils
+    - **default**: false
+    - **description**: Allows anvils to be placed by dispensers
+
+### anvil
+* allow-colors
+    - **default**: false
+    - **description**: Allows players to use color codes in anvils
+
+### no-tick
+* **default**: []
+* **description**: List of blocks that will not tick
 
 ## mobs
 
@@ -586,6 +603,26 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     - **default**: 0.0
     - **description**: Percent chance (0.0 - 1.0) a zombie horse will spawn instead of a skeleton horse (natural spawns during thunderstorms)
 
+### wither
+* ridable
+    - **default**: false
+    - **description**: Makes this mob WASD controllable
+* ridable-in-water
+    - **default**: false
+    - **description**: Makes this mob ridable in water (it wont eject you)
+* ridable-max-y
+    - **default**: 256
+    - **description**: Maximum height this mob can fly to while being ridden
+* max-health
+    - **default**: 300.0
+    - **description**: Max health of the wither
+* health-regen-amount
+    - **default**: 1.0
+    - **description**: The regen amount of the wither
+* health-regen-delay
+    - **default**: 20
+    - **description**: How long to delay the health regen
+
 ### wither_skeleton
 * ridable
     - **default**: false
@@ -604,6 +641,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* reset-reputation-when-cured
+    - **default**: false
+    - **description**: Makes the zombie villager reset it's reputation when cured
 * jockey
     * only-babies
         - **default**: true
@@ -875,9 +915,15 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     - **description**: Makes this mob ridable in water (it wont eject you)
 
 ### squid
+* ridable
+    - **default**: false
+    - **description**: Makes this mob WASD controllable
 * immune-to-EAR
     - **default**: true
     - **description**: Makes this mob immune to EAR (Entity Activation Range)
+* water-offset-check
+    - **default**: 0.0
+    - **description**: Stops squids from floating on top of water
 
 ### cat
 * ridable
@@ -973,6 +1019,14 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     - **description**: Makes this mob ridable in water (it wont eject you)
 
 ### piglin
+* ridable
+    - **default**: false
+    - **description**: Makes this mob WASD controllable
+* ridable-in-water
+    - **default**: false
+    - **description**: Makes this mob ridable in water (it wont eject you)
+
+### piglin_brute
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
@@ -1096,9 +1150,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* target-turtle-eggs
-    - **default**: true
-    - **description**: Should zombies target/stomp turtle eggs
 * jockey
     * only-babies
         - **default**: true
@@ -1110,7 +1161,24 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
 
-<!-- 
+### dolphin
+* ridable
+    - **default**: false
+    - **description**: Makes this mob WASD controllable
+* disable-treasure-searching
+    - **default**: false
+    - **description**: Stops the dolphin from treasure hunting
+* spit
+    * cooldown
+        - **default**: 20
+        - **description**: The cooldown of the dolphin spit
+    * speed
+        - **default**: 1.0
+        - **description**: The speed of the dolphin spit
+    * damage
+        - **default**: 2.0
+        - **description**: The damage of the dolphin spit
+
 ### bat
 * ridable
     - **default**: false
@@ -1118,9 +1186,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
@@ -1132,9 +1197,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
@@ -1146,9 +1208,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
@@ -1160,9 +1219,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 * spawn-delay
     - **default**: 1200
     - **description**: Number of ticks between attempting to naturally spawn a cat
@@ -1174,191 +1230,15 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
         - **default**: 48
         - **description**: Do not spawn a cat if another cat is found within this range. Set to 0 to disable
 
-### cave_spider
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### chicken
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* dont-lay-eggs-when-ridden
-    - **default**: false
-    - **description**: Can chickens lay eggs while being ridden
-* eggs-hatch-when-despawned
-    * max
-        - **default**: 0
-        - **description**: Maximum number of chickens in an area allowed to spawn a chicken when an egg despawns. Set to 0 to disable feature
-    * range
-        - **default**: 10
-        - **description**: The range in which to check for maximum number of allowed chickens
-
 ### cod
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### cow
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* feed-mushrooms-for-mooshroom
-    - **default**: 0
-    - **description**: Number of mushrooms to feed a cow to make it transform into a mooshroom. Value of 0 disables feature
-
-### creeper
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* naturally-charged-chance
-    - **default**: 0.0
-    - **description**: Chance creepers are charged (powered) when spawning (0.0 - 1.0)
-
-### dolphin
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### donkey
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-
-### drowned
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* jockey
-    * chance
-        - **default**: 0.05
-        - **description**: Chance of riding a chicken when spawned
-    * only-babies
-        - **default**: true
-        - **description**: Only babies can ride chickens
-    * try-existing-chickens
-        - **default**: true
-        - **description**: Scan for existing chickens to spawn on
 
 ### elder_guardian
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### ender_dragon
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* ridable-max-y
-    - **default**: 256
-    - **description**: Maximum height this mob can fly to while being ridden
-* always-drop-egg-block
-    - **default**: false
-    - **description**: When true all valid ender dragon deaths will place an ender egg block on top of the portal
-* always-drop-full-exp
-    - **default**: false
-    - **description**: When true all valid ender dragon deaths will drop the full amount of experience orbs as if it were the first dragon death
-
-### enderman
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### endermite
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### evoker
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### fox
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* tulips-change-type
-    - **default**: false
-    - **description**: Feeding a white/orange tulip changes type snow/regular
 
 ### ghast
 * ridable
@@ -1367,84 +1247,14 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
-
-### giant
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* step-height
-    - **default**: 2.0
-    - **description**: How many blocks giants can walk up without having to jump
-* jump-height
-    - **default**: 1.0
-    - **description**: Jump height modifier. Default value of 1.0 makes giants jump about as high as their waist
-* max-health
-    - **default**: 100.0
-    - **description**: Max health attribute
-* movement-speed
-    - **default**: 0.5
-    - **description**: Movement speed attribute
-* attack-damage
-    - **default**: 50.0
-    - **description**: Attack damage (in half hearts)
-* naturally-spawn
-    - **default**: false
-    - **description**: Control if giant zombies naturally spawn in the game
-* have-ai
-    - **default**: false
-    - **description**: Control if giant zombies have AI instead of just standing there
-* have-hostile-ai
-    - **default**: false
-    - **description**: Control if giant zombies have hostile AI also
 
 ### guardian
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### husk
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* jockey
-    * chance
-        - **default**: 0.05
-        - **description**: Chance of riding a chicken when spawned
-    * only-babies
-        - **default**: true
-        - **description**: Only babies can ride chickens
-    * try-existing-chickens
-        - **default**: true
-        - **description**: Scan for existing chickens to spawn on
-
-### horse
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
 
 ### illusioner
 * ridable
@@ -1453,9 +1263,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 * naturally-spawn
     - **default**: false
     - **description**: Control if illusioners naturally spawn in the game
@@ -1476,9 +1283,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 * can-spawn-in-air
     - **default**: false
     - **description**: Set whether iron golems can spawn in the air, like in 1.12 and below
@@ -1509,47 +1313,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### mooshroom
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### mule
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-
-### ocelot
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### panda
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 
 ### parrot
 * ridable
@@ -1558,217 +1321,19 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
-
-### phantom
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* ridable-max-y
-    - **default**: 256
-    - **description**: Maximum height this mob can fly to while being ridden
-* do-not-spawn-on-creative-players
-    - **default**: false
-    - **description**: Creative players will not cause phantoms to spawn
-* only-attack-insomniacs
-    - **default**: false
-    - **description**: Make phantoms only attack insomniac players. Players that have slept recently will be ignored
-* crystals-attack-range
-    - **default**: 0.0
-    - **description**: Radius crystals scan for phantoms to attack. Value of 0 disables feature
-* crystals-attack-damage
-    - **default**: 1.0
-    - **description**: Amount of damage per second crystals deal to phantoms. Value of 1.0 is half a heart
-* orbit-crystal-radius
-    - **default**: 0.0
-    - **description**: Radius which phantoms scan for crystals to orbit. Value of 0 disables feature
-* flames
-    * damage
-        - **default**: 1.0
-        - **description**: The amount of direct damage from phantom flames
-    * fire-time
-        - **default**: 8
-        - **description**: Number of seconds an entity is set on fire when hit by flames
-* spawn
-    * delay
-        * min
-            - **default**: 1200
-            - **description**: Minimum time (in ticks) between spawn attempts (globally)
-        * max
-            - **default**: 2400
-            - **description**: Maximum time (in ticks) between spawn attempts (globally)
-    * min-sky-darkness
-        - **default**: 5
-        - **description**: The amount of darkness in the sky (5 is dark enough for thunderstorms, but not regular rain)
-    * only-above-sea-level
-        - **default**: true
-        - **description**: Only spawn on players above sea level
-    * only-with-visible-sky
-        - **default**: true
-        - **description**: Only spawn on players that have visible sky above them
-    * local-difficulty-chance
-        - **default**: 3.0
-        - **description**: Local difficulty must be greater than a random value chosen between 0.0 and this value
-    * min-time-since-slept
-        - **default**: 72000
-        - **description**: Minimum number of ticks since the player has last slept before spawning
-    * overhead
-        * min
-            - **default**: 20
-            - **description**: Minimum number of blocks to spawn at above players head
-        * max
-            - **default**: 35
-            - **description**: Maximum number of blocks to spawn at above players head
-        * radius
-            - **default**: 10
-            - **description**: Radius of blocks to spawn at above players head
-    * per-attempt
-        * min
-            - **default**: 1
-            - **description**: Minimum number of phantoms to spawn per attempt
-        * max
-            - **default**: -1
-            - **description**: Maximum number of phantoms to spawn per attempt (Use -1 to base this off of world difficulty)
-
-### pig
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### pillager
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* limit-outpost-spawns
-    * **default**: 0
-    * **description**: Limit the number of pillagers allowed to spawn at an outpost at any given time. 0 disables the limit
-* leader
-    * chance
-        * **default**: 0.06
-        * **description**: Chance a pillager spawns as a leader at an outpost (0.0 - 1.0)
-    * range-check-for-other-leaders
-        * **default**: 0
-        * **description**: If there is another leader within this radius range, do not make new outpost spawn a leader. (0 disables feature)
-
-### polar_bear
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* breedable-item
-    - **default**: ""
-    - **description**: Item to tempt/feed polar bears and make them breed
 
 ### pufferfish
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### rabbit
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* spawn-killer-rabbit-chance
-    - **default**: 0.0
-    - **description**: Percent chance (0.0-1.0) the killer rabbit naturally spawns
-* spawn-toast-chance
-    - **default**: 0.0
-    - **description**: Percent chance (0.0-1.0) to naturally spawn a rabbit named Toast
-
-### ravager
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 
 ### salmon
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### sheep
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### shulker
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### silverfish
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 
 ### skeleton
 * ridable
@@ -1776,17 +1341,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     - **description**: Makes this mob WASD controllable
 * ridable-in-water
     - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### skeleton_horse
-* can-swim
-    - **default**: false
-    - **description**: Can skeleton horses swim in water. False makes them sink to the bottom (vanilla default)
-* ridable-in-water
-    - **default**: true
     - **description**: Makes this mob ridable in water (it wont eject you)
 
 ### slime
@@ -1796,73 +1350,11 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### snow_golem
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* leave-trail-when-ridden
-    - **default**: false
-    - **description**: Leaves a trail where a snowman walks when being ridden
-* drops-pumpkin-when-sheared
-    - **default**: false
-    - **description**: Control if shearing a snowman makes the pumpkin drop to the ground
-* pumpkin-can-be-added-back
-    - **default**: false
-    - **description**: Control if pumpkins can be placed back onto snowmen
-
-### spider
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### squid
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### stray
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 
 ### tropical_fish
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 
 ### turtle
 * ridable
@@ -1871,9 +1363,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 
 ### vex
 * ridable
@@ -1882,204 +1371,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
-
-### villager
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* use-brain-ticks-only-when-lagging
-    - **default**: true
-    - **description**: Only use the brain ticks setting when the server is lagging (see lagging-threshold above). If set to false, the brain ticks setting is always used
-* brain-ticks
-    - **default**: 1
-    - **description**: How often (in ticks) should villager's tick their brain logic. Vanilla value is to tick every tick (1). Higher amounts makes them tick less often to reduce lag, but setting it too high could result is unresponsive villagers
-* can-be-leashed
-    - **default**: false
-    - **description**: Allow players to use leads on villagers (trader not included)
-* follow-emerald-blocks
-    - **default**: false
-    - **description**: Villagers will be tempted by emerald blocks and follow players holding them
-* spawn-iron-golem
-    * radius
-        * **default**: 0
-        * **description**: Radius villagers search for existing iron golems before spawning more. Value of 0 disables features
-    * limit
-        * **default**: 0
-        * **description**: Maximum amount of iron golems villagers can spawn in configured radius
-
-### vindicator
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### wandering_trader
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* can-be-leashed
-    - **default**: false
-    - **description**: Allow players to use leads on villagers (trader not included)
-* follow-emerald-blocks
-    - **default**: false
-    - **description**: Villagers will be tempted by emerald blocks and follow players holding them
-
-### witch
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### wither
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* ridable-max-y
-    - **default**: 256
-    - **description**: Maximum height this mob can fly to while being ridden
-
-### wither_skeleton
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* takes-wither-damage
-    * **default**: false
-    * **description**: Allows wither skeletons to receive the wither effect (from wither roses, etc)
-
-### wolf
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-
-### zombie
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* target-turtle-eggs
-    - **default**: true
-    - **description**: Should zombies target/stomp turtle eggs
-* transform-to-villager-chance
-    - **default**: -0.1
-    - **description**: Chance that a villager can turn into a zombie upon death. Overrides world difficulty. Set to a negative number to use vanilla's default behavior
-* jockey
-    * chance
-        - **default**: 0.05
-        - **description**: Chance of riding a chicken when spawned
-    * only-babies
-        - **default**: true
-        - **description**: Only babies can ride chickens
-    * try-existing-chickens
-        - **default**: true
-        - **description**: Scan for existing chickens to spawn on
-
-### zombie_horse
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* spawn-chance
-    - **default**: 0.0
-    - **description**: Percent chance (0.0 - 1.0) a zombie horse will spawn instead of a skeleton horse (natural spawns during thunderstorms)
-
-### zombie_pigman
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* dont-target-unless-hit
-    - **default**: false
-    - **description**: Prevent pigmen from targetting players unless they are hit. (fixes MC-56653)
-* jockey
-    * chance
-        - **default**: 0.05
-        - **description**: Chance of riding a chicken when spawned
-    * only-babies
-        - **default**: true
-        - **description**: Only babies can ride chickens
-    * try-existing-chickens
-        - **default**: true
-        - **description**: Scan for existing chickens to spawn on
-
-### zombie_villager
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* require-shift-to-mount
-    - **default**: true
-    - **description**: Required to crouch (hold shift) and right click to mount
-* jockey
-    * chance
-        - **default**: 0.05
-        - **description**: Chance of riding a chicken when spawned
-    * only-babies
-        - **default**: true
-        - **description**: Only babies can ride chickens
-    * try-existing-chickens
-        - **default**: true
-        - **description**: Scan for existing chickens to spawn on 
--->
 
 ## gameplay-mechanics
 
@@ -2147,6 +1441,20 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
             </tr>
         </table>
     * **description**: Whitelist of tools that can silk touch spawners
+* spawner-name
+    * **default**: Spawner
+    * **description**: The name of the spawner
+* spawner-lore
+    * **default**:
+        <table>
+            <tr>
+                <td>
+                    - Spawns a {mob} <br>
+                </td>
+            </tr>
+        </table>
+    * **description**: The lore of the spawner
+
 
 ### boat
 * eject-players-on-land
@@ -2307,3 +1615,80 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
         - **default**: 0
         - **description**: How much damage to deal to the elytra when trident riptide boost activates
 
+### mob-spawning
+* village-cats
+    - **default**: default
+    - **description**: Set to true to spawn in the world that this option is a part of
+* raid-patrols
+    - **default**: default
+    - **description**: Set to true to spawn in the world that this option is a part of
+* phantoms
+    - **default**: default
+    - **description**: Set to true to spawn in the world that this option is a part of
+* wandering-traders
+    - **default**: default
+    - **description**: Set to true to spawn in the world that this option is a part of
+* village-sieges
+    - **default**: default
+    - **description**: Set to true to spawn in the world that this option is a part of
+
+### raid-cooldown-seconds
+- **default**: 0
+- **description**: How long you should wait before another raid can be initiated
+
+### projectile-despawn-rates
+* dragon_fireball
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* egg
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* ender_pearl
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* experience_bottle
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* firework_rocket
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* fishing_bobber
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* fireball
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* llama_spit
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* potion
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* shulker_bullet
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* small_fireball
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* snowball
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+* wither_skull
+    - **default**: -1
+    - **description**: The rate at which the projectile despawns. -1 means disabled
+
+## ridable-settings
+
+### babies-are-ridable
+- **default**: true
+- **description**: Set to false to stop babies from being ridable
+
+### untamed-tamables-are-ridable
+- **default**: true
+- **description**: Set to false to stop untamed tamables from being ridable
+
+## game-mechanics
+
+### entities-can-use-portals
+- **default**: true
+- **description**: Set to false to stop entities from being able to use portals

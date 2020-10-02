@@ -46,6 +46,9 @@ By default **all** of these permissions are for OP users only. Any other users w
 * **purpur.sign.magic**
     - Allows players to use the magic/obfuscated style code on signs
 
+* **purpur.anvil.color**
+    - Allows players to use color codes in anvils
+
 | **📝Note** |
 | ----------- |
 | Enderchest row permissions require `settings.blocks.ender_chest.six-rows` to be enabled! |
