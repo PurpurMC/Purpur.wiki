@@ -190,6 +190,8 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [raid-cooldown-seconds](#raid-cooldown-seconds)
 * [projectile-despawn-rates](#projectile-despawn-rates)
 * [entities-can-use-portals](#entities-can-use-portals)
+* [persistent-tileentity-display-names-and-lore](#persistent-tileentity-display-names-and-lore)
+* [infinity-bow](#infinity-bow)
 
 </details>
     </li>
@@ -425,7 +427,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 ### lava
 * infinite-source
     - **default**: false
-    - **description**: Allow lava to take on infinite supply properties similar to water (two source blocks flowing together creates a new source block)
+    - **description**: Allow lava to take on infinite supply properties similar to water (&lt;infinite-required-sources&gt; source blocks flowing together creates a new source block)
+* infinite-required-sources
+    - **default**: 2
+    - **description**: The amount of sources required to have infinite lava
 
 * speed
     * nether
@@ -914,6 +919,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * water-offset-check
     - **default**: 0.0
     - **description**: Stops squids from floating on top of water
+* can-fly
+    - **default**: false
+    - **description**: Makes it so squids can fly, Oh my!
 
 ### cat
 * ridable
@@ -1673,6 +1681,21 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 ### entities-can-use-portals
 - **default**: true
 - **description**: Set to false to stop entities from being able to use portals
+
+### persistent-tileentity-display-names-and-lore
+- **default**: false
+- **description**: Set to true to make TE's display names and lores persist after breaking (ex. named custom player heads retain their name)
+
+### infinity-bow
+* normal-arrows
+    - **default**: true
+    - **description**: Set to true to make the Infinity enchantment work on this arrow type
+* spectral-arrows
+    - **default**: false
+    - **description**: Set to true to make the Infinity enchantment work on this arrow type
+* tipped-arrows
+    - **default**: false
+    - **description**: Set to true to make the Infinity enchantment work on this arrow type
 
 ## ridable-settings
 
