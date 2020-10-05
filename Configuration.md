@@ -71,6 +71,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [spawner](#spawner)
 * [dispenser](#dispenser)
 * [anvil](#anvil)
+* [stonecutter](#stonecutter)
 * [no-tick](#no-tick)
 
 </details>
@@ -486,6 +487,11 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * allow-colors
     - **default**: false
     - **description**: Allows players to use color codes in anvils
+
+### stonecutter
+* damage
+    - **default**: 0.0
+    - **description**: If a value is set, Mobs will also avoid walking over the stonecutter. 
 
 ### no-tick
 * **default**: []
