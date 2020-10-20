@@ -48,6 +48,8 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
     * [dungeon](#dungeon)
 * [entity](#entity)
     * [enderman](#enderman)
+* [enchantment](#enchantment)
+    * [allow-infinite-and-mending-together](#allow-infinite-and-mending-together)
 
 </details>
 
@@ -73,6 +75,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [anvil](#anvil)
 * [stonecutter](#stonecutter)
 * [no-tick](#no-tick)
+* [furnace](#furnace)
 
 </details>
     </li>
@@ -193,6 +196,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [entities-can-use-portals](#entities-can-use-portals)
 * [persistent-tileentity-display-names-and-lore](#persistent-tileentity-display-names-and-lore)
 * [infinity-bow](#infinity-bow)
+* [daylight-cycle-ticks](#daylight-cycle-ticks)
 
 </details>
     </li>
@@ -205,6 +209,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 * [babies-are-ridable](#babies-are-ridable)
 * [untamed-tamables-are-ridable](#untamed-tamables-are-ridable)
+* [use-night-vision](#use-night-vision)
 
 </details>
     </li>
@@ -374,6 +379,12 @@ Global settings affect all worlds on the server as well as the core server funct
     - **default**: false
     - **description**: allows endermen to fit into 2 block tall spaces if enabled. Since client hitbox remains the same, you can still hit them in the head
 
+## enchantment
+
+* allow-infinite-and-mending-together
+    - **default**: false
+    - **description**: allows the mending and infinity enchantment to be on the same weapon/tool
+
 # World Settings
 
 World settings are on a per-world basis. The child-node <code>default</code> is used for all worlds that do not have their own specific settings
@@ -496,6 +507,11 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 ### no-tick
 * **default**: []
 * **description**: List of blocks that will not tick
+
+### furnace
+* infinite-fuel
+    - **default**: false
+    - **description**: Allows the furnace to be infinitely powered by lava placed underneath it
 
 ## mobs
 
@@ -1563,6 +1579,10 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
     </tbody>
 </table>
 
+* fall-damage
+    - **default**: true
+    - **description**: Set to true to give fall damage to the player while in a minecart
+
 ### item
 
 * immune
@@ -1703,6 +1723,14 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
     - **default**: false
     - **description**: Set to true to make the Infinity enchantment work on this arrow type
 
+### daylight-cycle-ticks
+* daytime
+    - **default**: 12000
+    - **description**: Set how long the daylight cycle is ticked
+* nighttime
+    - **default**: 12000
+    - **description**: Set how long the nighttime cycle is ticked
+
 ## ridable-settings
 
 ### babies-are-ridable
@@ -1712,3 +1740,7 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 ### untamed-tamables-are-ridable
 - **default**: true
 - **description**: Set to false to stop untamed tamables from being ridable
+
+### use-night-vision
+- **default**: false
+- **description**: Set to true to give night vision to riders while on a ridable
