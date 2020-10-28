@@ -16,6 +16,16 @@ By default **all** of these permissions are for OP users only. Any other users w
     special ability. Not all mobs have a special ability. Just replace "<mob_id>" with
     the mob's Entity ID.
 
+    - **Currently Available Specials**
+        - `allow.special.creeper`
+            - Ignites when spacebar is pressed
+        - `allow.special.dolphin`
+            - Spits when spacebar is pressed
+        - `allow.special.phantom`
+            - Shoots flames when spacebar is pressed
+        - `allow.special.wither`
+            - Shoots a wither head on mouse click
+
 * **allow.powered.creeper**
     - This permission gives the ability to toggle a creeper's powered state.
     Hold spacebar while not moving to charge the toggle. Instead of blowing up the powered
