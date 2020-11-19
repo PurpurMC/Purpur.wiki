@@ -945,24 +945,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     - **default**: false
     - **description**: Makes it so squids can fly, Oh my!
 
-### cat
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* spawn-delay
-    - **default**: 1200
-    - **description**: Number of ticks between attempting to naturally spawn a cat
-* scan-range-for-other-cats
-    * swamp-hut
-        - **default**: 16
-        - **description**: Do not spawn a cat if another cat is found within this range. Set to 0 to disable
-    * village
-        - **default**: 48
-        - **description**: Do not spawn a cat if another cat is found within this range. Set to 0 to disable
-
 ### villager
 * ridable
     - **default**: false
@@ -1128,13 +1110,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
 
-### llama
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable. Llama's must be tamed and saddled (with carpet) to be WASD controllable.
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
 
 ### ravager
 * ridable
