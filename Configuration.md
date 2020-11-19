@@ -28,6 +28,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
     * [afk-broadcast-away](#afk-broadcast-away)
     * [afk-broadcast-back](#afk-broadcast-back)
     * [afk-tab-list-prefix](#afk-tab-list-prefix)
+    * [afk-tab-list-suffix](#afk-tab-list-suffix)
     * [ping-command-output](#ping-command-output)
     * [cannot-ride-mob](#cannot-ride-mob)
 * [blocks](#blocks)
@@ -43,13 +44,14 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [logger](#logger)
     * [suppress-ignored-advancement-warnings](#suppress-ignored-advancement-warnings)
     * [suppress-init-legacy-material-errors](#suppress-init-legacy-material-errors)
+    * [hex-color-support-in-console](#hex-color-support-in-console)
 * [seed](#seed)
     * [end-spike](#end-spike)
     * [dungeon](#dungeon)
 * [entity](#entity)
     * [enderman](#enderman)
 * [enchantment](#enchantment)
-    * [allow-infinite-and-mending-together](#allow-infinite-and-mending-together)
+    * [allow-infinity-and-mending-together](#allow-infinity-and-mending-together)
 
 </details>
 
@@ -195,8 +197,10 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [projectile-despawn-rates](#projectile-despawn-rates)
 * [entities-can-use-portals](#entities-can-use-portals)
 * [persistent-tileentity-display-names-and-lore](#persistent-tileentity-display-names-and-lore)
+* [persistent-droppable-entity-display-names](#persistent-droppable-entity-display-names)
 * [infinity-bow](#infinity-bow)
 * [daylight-cycle-ticks](#daylight-cycle-ticks)
+* [animal-breeding-cooldown-seconds](#animal-breeding-cooldown-seconds)
 
 </details>
     </li>
@@ -293,6 +297,9 @@ Global settings affect all worlds on the server as well as the core server funct
 ### afk-tab-list-prefix
 * **default**: '[AFK] '
 * **description**: The prefix that shows up on the playerlist behind someone's name when they're AFK
+### afk-tab-list-suffix
+* **default**: ''
+* **description**: The suffix that shows up on the playerlist behind someone's name when they're AFK
 ### ping-command-output
 * **default**: §a%s's ping is %sms
 * **description**: Output when `/ping <user>` is run.
@@ -358,6 +365,10 @@ Global settings affect all worlds on the server as well as the core server funct
 - **default**: false
 - **description**: Suppress warnings about plugins initializing the legacy material api
 
+### hex-color-support-in-console
+- **default**: true
+- **description**: Adds hex color code support for console logging
+
 ### suppress-ignored-advancement-warnings
 - **default**: false
 - **description**: Suppress warnings about unknown attributes in console and logs
@@ -381,7 +392,7 @@ Global settings affect all worlds on the server as well as the core server funct
 
 ## enchantment
 
-* allow-infinite-and-mending-together
+* allow-infinity-and-mending-together
     - **default**: false
     - **description**: allows the mending and infinity enchantment to be on the same weapon/tool
 
@@ -483,6 +494,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * get-moist-from-below
     - **default**: false
     - **description**: Allow soil to moisten from water directly below it
+* use-alpha-farmland
+    - **default**: false
+    - **description**: Stops the farmland from getting trampled if a fence or a cobble wall is placed directly underneath it
 
 ### spawner
 * deactivate-by-redstone
@@ -585,6 +599,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### polar_bear
 * ridable
@@ -596,6 +613,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breedable-item
     - **default**: ''
     - **description**: Item to tempt/feed polar bears and make them breed
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### vindicator
 * ridable
@@ -807,6 +827,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * retaliate
     - **default**: false
     - **description**: If a chicken is hit, it will attack back
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### creeper
 * ridable
@@ -826,6 +849,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### cow
 * ridable
@@ -837,6 +863,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * feed-mushrooms-for-mooshroom
     - **default**: 0
     - **description**: Number of mushrooms to feed a cow to make it transform into a mooshroom. Value of 0 disables feature
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### enderman
 * ridable
@@ -893,6 +922,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * tulips-change-type
     - **default**: false
     - **description**: Feeding a white/orange tulip changes type snow/regular
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### giant
 * ridable
@@ -930,6 +962,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### squid
 * ridable
@@ -982,6 +1017,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### wolf
 * ridable
@@ -990,6 +1028,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### zoglin
 * ridable
@@ -1006,6 +1047,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### shulker
 * ridable
@@ -1019,6 +1063,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### piglin
 * ridable
@@ -1059,6 +1106,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### strider
 * ridable
@@ -1067,6 +1117,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### rabbit
 * spawn-killer-rabbit-chance
@@ -1075,6 +1128,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * spawn-toast-chance
     - **default**: 0.0
     - **description**: Percent chance (0.0-1.0) to naturally spawn a rabbit named Toast
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### husk
 * ridable
@@ -1109,7 +1165,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### ravager
 * ridable
@@ -1129,6 +1187,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * give-saddle-back
     - **default**: false
     - **description**: Shift and right-click a pig with a saddle on it's back to remove it with this option enabled
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### witch
 * ridable
@@ -1198,6 +1259,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### blaze
 * ridable
@@ -1227,6 +1291,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * village
         - **default**: 48
         - **description**: Do not spawn a cat if another cat is found within this range. Set to 0 to disable
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### cod
 * ridable
@@ -1295,6 +1362,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### trader_llama
 * ridable
@@ -1361,6 +1431,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* breeding-delay-ticks
+    - **default**: 6000
+    - **description**: The amount of ticks to wait before being able to breed again
 
 ### vex
 * ridable
@@ -1463,6 +1536,12 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 * step-height
     - **default**: 0.0
     - **description**: Set the default step height of armorstands. Useful for plugins that utilize armorstands as vehicles to be able to drive over blocks without jumping, etc
+* set-name-visible-when-placing-with-custom-name
+    - **default**: false
+    - **description**: Makes the name visible when placing with a custom name
+* fix-nametags
+    - **default**: false
+    - **description**: Makes the name visible when using a Name Tag on an Armor Stand
 
 ### player
 * spawn-invulnerable-ticks
@@ -1687,6 +1766,10 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 - **default**: false
 - **description**: Set to true to make TE's display names and lores persist after breaking (ex. named custom player heads retain their name)
 
+### persistent-droppable-entity-display-names
+- **default**: false
+- **description**: Set to true to make entity's display names and lores persist after breaking (ex. named armor stands retain their name)
+
 ### infinity-bow
 * normal-arrows
     - **default**: true
@@ -1705,6 +1788,10 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 * nighttime
     - **default**: 12000
     - **description**: Set how long the nighttime cycle is ticked
+
+### animal-breeding-cooldown-seconds
+- **default**: 0
+- **description**: Adds a cooldown to breeding animals per animal type
 
 ## ridable-settings
 
