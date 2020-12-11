@@ -758,6 +758,12 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     - **description**: Makes this mob ridable in water (it wont eject you)
 
 ### phantom
+* ridable
+    - **default**: false
+    - **description**: Makes this mob WASD controllable
+* ridable-in-water
+    - **default**: false
+    - **description**: Makes this mob ridable in water (it wont eject you)
 * attacked-by-crystal-range
     - **default**: 0.0
     - **description**: Radius crystals scan for phantoms to attack. Value of 0 disables feature
