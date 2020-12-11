@@ -290,10 +290,10 @@ Global settings affect all worlds on the server as well as the core server funct
 
 ### afk-broadcast-away
 * **default**: §e§o%s is now AFK
-* **description**: This is the message that gets broadcasted when a user goes AFK (must have `player-idle-timeout` set greater than 0 & [kick-if-idle](#kick-if-idle) set as true)
+* **description**: This is the message that gets broadcasted when a user goes AFK (must have `player-idle-timeout` set greater than 0 & [kick-if-idle](#kick-if-idle) set as false)
 ### afk-broadcast-back
 * **default**: §e§o%s is no longer AFK
-* **description**: This is the message that gets broadcasted when a user is no longer AFK (must have `player-idle-timeout` set greater than 0 & [kick-if-idle](#kick-if-idle) set as true)
+* **description**: This is the message that gets broadcasted when a user is no longer AFK (must have `player-idle-timeout` set greater than 0 & [kick-if-idle](#kick-if-idle) set as false)
 ### afk-tab-list-prefix
 * **default**: '[AFK] '
 * **description**: The prefix that shows up on the playerlist behind someone's name when they're AFK
