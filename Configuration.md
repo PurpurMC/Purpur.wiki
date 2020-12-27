@@ -230,21 +230,20 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 
 Global settings affect all worlds on the server as well as the core server functionality itself.
 
-
 ## verbose
 
 * **default**: false
 * **description**: Sets whether the server should dump all configuration values to the server log on startup
-
+	
 ## config-version
 
 * **Do not change this for any reason!** This is used internally to help automatically update your config
-
+	
 ## allow-water-placement-in-the-end
 
 * **default**: true
 * **description**: Allows the placement of water in the end.
-
+	
 ## dont-send-useless-entity-packets
 
 * **default**: false
@@ -253,13 +252,12 @@ Global settings affect all worlds on the server as well as the core server funct
 | ⚠️**Warning**⚠️ |
 | ----------- |
 | The `dont-send-useless-entity-packets` option is highly experimental! Only enable this if you are feeling brave. |
-
-
+	
 ## use-alternate-keepalive
 
 * **default**: false
 * **description**: Uses a different approach to keepalive ping timeouts. Enabling this sends a keepalive packet once per second to a player, and only kicks for timeout if none of them were responded to in 30 seconds. Responding to any of them in any order will keep the player connected. AKA, it won't kick your players because 1 packet gets dropped somewhere along the lines
-
+	
 ## fix-item-position-desync
 
 * **default**: false
@@ -268,7 +266,7 @@ Global settings affect all worlds on the server as well as the core server funct
 | ⚠️**Warning**⚠️ |
 | ----------- |
 | The `fix-item-position-desync` option is highly experimental! Only enable this if you are feeling brave |
-
+	
 ## tps-catchup
 
 * **default**: true
@@ -277,15 +275,15 @@ Global settings affect all worlds on the server as well as the core server funct
 | 📝**Note** |
 | ----------- |
 | TPS catchup makes your server tick faster than 20 TPS after any period of time that below 20. This is an attempt at keeping the average TPS as close to 20 as possible, but does come with its own set of side effects |
-
+	
 ## server-mod-name
 * **default**: Purpur
 * **description**: This modified the server name that shows up when a client is outdated or when someone opens the debug screen [F3]
-
+	
 ## lagging-threshold
 * **default**: 19.0
 * **description**: Purpur keeps track of when it is lagging in order to have the ability to change behaviors accordingly. This value is that threshold when you want to consider the server to be lagging. Right now this is only used for mob.villager.brain-ticks setting
-
+	
 ## messages
 
 ### afk-broadcast-away
@@ -306,14 +304,13 @@ Global settings affect all worlds on the server as well as the core server funct
 ### cannot-ride-mob
 * **default**: §cYou cannot mount that mob
 * **description**: Message that shows when someone tries to mount a mob they're not allowed to.
-
+	
 ## blocks
 
 ###  barrel
 * six-rows
     - **default**: false
     - **description**: Barrels should have 6 rows of inventory space
-
 ###  ender_chest
 * six-rows
     - **default**: false
@@ -343,58 +340,54 @@ Global settings affect all worlds on the server as well as the core server funct
         </tr>
     </tbody>
 </table>
-
 ### disable-mushroom-updates  
 - **default**: false
 - **description**: Stops the mushroom block from updating it's block state server side
-
 ###  crying_obsidian
 * valid-for-portal-frame
     - **default**: false
     - **description**: Set to true to make it so you can create portals out of crying obsidian
-
+	
 ## timings
 
 ### url
 - **default**: "https://timings.pl3x.net"
 - **description**: The server where timing reports are posted to. To use Aikar's timings server use "http://timings.aikar.co"
-
+	
 ## logger
 
 ### suppress-init-legacy-material-errors
 - **default**: false
 - **description**: Suppress warnings about plugins initializing the legacy material api
-
 ### hex-color-support-in-console
 - **default**: true
 - **description**: Adds hex color code support for console logging
-
 ### suppress-ignored-advancement-warnings
 - **default**: false
 - **description**: Suppress warnings about unknown attributes in console and logs
-
+	
 ## seed
 
 ### end-spike
 - **default**: -1
 - **description**: The default value is `-1` for "use the world seed". anything not -1 will be a custom seed. it can accept any Integer value (-2147483648 to 2147483647)
-
 ### dungeon
 - **default**: -1
 - **description**: The default value is `-1` for "use the world seed". anything not -1 will be a custom seed. it can accept any Integer value (-2147483648 to 2147483647)
-
+	
 ## entity
 
 ### enderman
 * short-height
     - **default**: false
     - **description**: allows endermen to fit into 2 block tall spaces if enabled. Since client hitbox remains the same, you can still hit them in the head
-
+	
 ## enchantment
 
 * allow-infinity-and-mending-together
     - **default**: false
     - **description**: allows the mending and infinity enchantment to be on the same weapon/tool
+	
 
 # World Settings
 
@@ -406,47 +399,36 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * break-from-exp-orbs
     - **default**: true
     - **description**: Allow exp orbs to damage/break turtle eggs
-
 * break-from-items
     - **default**: true
     - **description**: Allow dropped items to damage/break turtle eggs
-
 * break-from-minecarts
     - **default**: true
     - **description**: Allow minecarts to damage/break turtle eggs
-
 ### dispenser
 * apply-cursed-to-armor-slots
     - **default**: true
     - **description**: Should dispensers apply armor to armor slots if enchanted with curse of binding
-
 ### respawn_anchor
 * explode
     - **default**: true
     - **description**: Whether respawn anchors explode. Setting this to false just makes the respawn anchors blip out of existence
-
 * explosion-power
     - **default**: 5.0
     - **description**: The blast radius of the explosion. (For comparison, TNT is 4.0 and charged creepers are 6.0)
-
 * explosion-fire
     - **default**: true
     - **description**: Whether the explosion can cause fire or not
-
 * explosion-effect
     - **default**: DESTROY
     - **description**: What to do with the blocks that are effected by the explosion. `DESTROY` will destroy the blocks (no item drops). `BREAK` will naturally break the blocks (items will drop). `NONE` will not break any blocks
-
-
 ### sign
 * allow-colors
     - **default**: false
     - **description**: Allow players to use color codes on signs
-
 * right-click-edit
     - **default**: false
     - **description**: Ability to edit signs by right clicking them with another sign in hand
-
 ### lava
 * infinite-source
     - **default**: false
@@ -454,7 +436,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * infinite-required-sources
     - **default**: 2
     - **description**: The amount of sources required to have infinite lava
-
 * speed
     * nether
         - **default**: 10
@@ -463,33 +444,26 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * not-nether
         - **default**: 30
         - **description**: Delay in ticks between physics/flowing (lower is faster)
-
 ### bamboo
 * max-height:
     - **default**: 16
     - **description**: Maximum height bamboo may grow to
-
 * small-height:
     - **default**: 10
     - **description**: Maximum height bamboo may be small thickness
-
 ### bed
 * explode
     - **default**: true
     - **description**: Whether beds explode. Setting this to false just makes the bed blip out of existence
-
 * explosion-power
     - **default**: 5.0
     - **description**: The blast radius of the explosion. (For comparison, TNT is 4.0 and charged creepers are 6.0)
-
 * explosion-fire
     - **default**: true
     - **description**: Whether the explosion can cause fire or not
-
 * explosion-effect
     - **default**: DESTROY
     - **description**: What to do with the blocks that are effected by the explosion. `DESTROY` will destroy the blocks (no item drops). `BREAK` will naturally break the blocks (items will drop). `NONE` will not break any blocks
-
 ### farmland
 * get-moist-from-below
     - **default**: false
@@ -497,36 +471,30 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * use-alpha-farmland
     - **default**: false
     - **description**: Stops the farmland from getting trampled if a fence or a cobble wall is placed directly underneath it
-
 ### spawner
 * deactivate-by-redstone
     - **default**: false
     - **description**: Allow spawners to be deactivated by redstone
-
 ### dispenser
 * place-anvils
     - **default**: false
     - **description**: Allows anvils to be placed by dispensers
-
 ### anvil
 * allow-colors
     - **default**: false
     - **description**: Allows players to use color codes in anvils
-
 ### stonecutter
 * damage
     - **default**: 0.0
     - **description**: If a value is set, Mobs will also avoid walking over the stonecutter. 
-
 ### no-tick
 * **default**: []
 * **description**: List of blocks that will not tick
-
 ### furnace
 * infinite-fuel
     - **default**: false
     - **description**: Allows the furnace to be infinitely powered by lava placed underneath it
-
+	
 ## mobs
 
 ### ender_dragon
@@ -539,7 +507,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * max-health
     - **default**: 200.0
     - **description**: Modify the ender dragon's max health
-
 ### cave_spider
 * ridable
     - **default**: false
@@ -547,7 +514,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### endermite
 * ridable
     - **default**: false
@@ -555,7 +521,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### iron_golem
 * ridable
     - **default**: false
@@ -566,7 +531,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * can-swim
     - **default**: false
     - **description**: Set whether iron golems can swim or not
-
 ### trader_llama
 * ridable
     - **default**: false
@@ -574,7 +538,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### illusioner
 * ridable
     - **default**: false
@@ -591,7 +554,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * follow-range
     - **default**: 18.0
     - **description**: Follow range attribute
-
 ### mooshroom
 * ridable
     - **default**: false
@@ -602,7 +564,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### polar_bear
 * ridable
     - **default**: false
@@ -616,7 +577,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### vindicator
 * ridable
     - **default**: false
@@ -628,7 +588,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * spawn-chance
         - **default**: 0.0
         - **description**: Percent chance (0.0 - 1.0) a vindicator named "Johnny" will spawn instead of a vindicator
-
 ### zombie_horse
 * ridable
     - **default**: false
@@ -639,7 +598,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * spawn-chance
     - **default**: 0.0
     - **description**: Percent chance (0.0 - 1.0) a zombie horse will spawn instead of a skeleton horse (natural spawns during thunderstorms)
-
 ### wither
 * ridable
     - **default**: false
@@ -659,7 +617,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * health-regen-delay
     - **default**: 20
     - **description**: How long to delay the health regen
-
 ### wither_skeleton
 * ridable
     - **default**: false
@@ -670,7 +627,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * takes-wither-damage
     * **default**: false
     * **description**: Allows wither skeletons to receive the wither effect (from wither roses, etc)
-
 ### zombie_villager
 * ridable
     - **default**: false
@@ -691,7 +647,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * try-existing-chickens
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
-
 ### wandering_trader
 * ridable
     - **default**: false
@@ -705,7 +660,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * follow-emerald-blocks
     - **default**: false
     - **description**: Villagers will be tempted by emerald blocks and follow players holding them
-
 ### silverfish
 * ridable
     - **default**: false
@@ -713,7 +667,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### zombified_piglin
 * ridable
     - **default**: false
@@ -731,7 +684,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * try-existing-chickens
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
-
 ### snow_golem
 * ridable
     - **default**: false
@@ -748,7 +700,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * pumpkin-can-be-added-back
     - **default**: false
     - **description**: Control if pumpkins can be placed back onto snowmen
-
 ### skeleton_horse
 * can-swim
     - **default**: false
@@ -756,7 +707,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: true
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### phantom
 * ridable
     - **default**: false
@@ -822,7 +772,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
         * max
             - **default**: -1
             - **description**: Maximum number of phantoms to spawn per attempt (Use -1 to base this off of world difficulty)
-
 ### chicken
 * ridable
     - **default**: false
@@ -836,7 +785,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### creeper
 * ridable
     - **default**: false
@@ -850,7 +798,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * naturally-charged-chance
     - **default**: 0.0
     - **description**: Chance creepers are charged (powered) when spawning (0.0 - 1.0)
-
 ### donkey
 * ridable-in-water
     - **default**: false
@@ -858,7 +805,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### cow
 * ridable
     - **default**: false
@@ -872,7 +818,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### enderman
 * ridable
     - **default**: false
@@ -883,7 +828,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * allow-griefing
     - **default**: true
     - **description**: Makes this mob able to grief
-
 ### evoker
 * ridable
     - **default**: false
@@ -891,7 +835,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### drowned
 * ridable
     - **default**: false
@@ -909,7 +852,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * try-existing-chickens
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
-
 ### pillager
 * ridable
     - **default**: false
@@ -917,7 +859,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### fox
 * ridable
     - **default**: false
@@ -931,7 +872,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### giant
 * ridable
     - **default**: false
@@ -960,7 +900,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * have-hostile-ai
     - **default**: false
     - **description**: Control if giant zombies have hostile AI also
-
 ### hoglin
 * ridable
     - **default**: false
@@ -971,7 +910,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### squid
 * ridable
     - **default**: false
@@ -985,7 +923,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * can-fly
     - **default**: false
     - **description**: Makes it so squids can fly, Oh my!
-
 ### villager
 * ridable
     - **default**: false
@@ -1018,7 +955,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * limit
         * **default**: 0
         * **description**: Maximum amount of iron golems villagers can spawn in configured radius
-
 ### mule
 * ridable-in-water
     - **default**: false
@@ -1026,7 +962,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### wolf
 * ridable
     - **default**: false
@@ -1037,7 +972,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### zoglin
 * ridable
     - **default**: false
@@ -1045,7 +979,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### ocelot
 * ridable
     - **default**: false
@@ -1056,7 +989,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### shulker
 * ridable
     - **default**: false
@@ -1064,7 +996,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### horse
 * ridable-in-water
     - **default**: false
@@ -1072,7 +1003,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### piglin
 * ridable
     - **default**: false
@@ -1080,7 +1010,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### piglin_brute
 * ridable
     - **default**: false
@@ -1088,7 +1017,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### skeleton
 * ridable
     - **default**: false
@@ -1096,7 +1024,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### stray
 * ridable
     - **default**: false
@@ -1104,7 +1031,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### panda
 * ridable
     - **default**: false
@@ -1115,7 +1041,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### strider
 * ridable
     - **default**: false
@@ -1126,7 +1051,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### rabbit
 * spawn-killer-rabbit-chance
     - **default**: 0.0
@@ -1137,7 +1061,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### husk
 * ridable
     - **default**: false
@@ -1155,7 +1078,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * try-existing-chickens
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
-
 ### spider
 * ridable
     - **default**: false
@@ -1163,7 +1085,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### sheep
 * ridable
     - **default**: false
@@ -1174,7 +1095,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### ravager
 * ridable
     - **default**: false
@@ -1182,7 +1102,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### pig
 * ridable
     - **default**: false
@@ -1196,7 +1115,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### witch
 * ridable
     - **default**: false
@@ -1204,7 +1122,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### zombie
 * ridable
     - **default**: false
@@ -1225,7 +1142,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * aggressive-towards-villager-when-lagging
     - **default**: true
     - **description**: disable to stop zombie aggressiveness towards villagers when lagging
-
 ### dolphin
 * ridable
     - **default**: false
@@ -1243,7 +1159,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * damage
         - **default**: 2.0
         - **description**: The damage of the dolphin spit
-
 ### bat
 * ridable
     - **default**: false
@@ -1254,7 +1169,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
-
 ### bee
 * ridable
     - **default**: false
@@ -1268,7 +1182,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### blaze
 * ridable
     - **default**: false
@@ -1279,7 +1192,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
-
 ### cat
 * ridable
     - **default**: false
@@ -1300,17 +1212,14 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### cod
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-
 ### elder_guardian
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-
 ### ghast
 * ridable
     - **default**: false
@@ -1321,12 +1230,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
-
 ### guardian
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-
 ### illusioner
 * ridable
     - **default**: false
@@ -1346,7 +1253,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * follow-range
     - **default**: 18.0
     - **description**: Follow range attribute
-
 ### iron_golem
 * ridable
     - **default**: false
@@ -1360,7 +1266,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * can-swim
     - **default**: false
     - **description**: Set whether iron golems can swim or not
-
 ### llama
 * ridable
     - **default**: false
@@ -1371,7 +1276,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### trader_llama
 * ridable
     - **default**: false
@@ -1379,7 +1283,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### magma_cube
 * ridable
     - **default**: false
@@ -1387,7 +1290,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### parrot
 * ridable
     - **default**: false
@@ -1398,17 +1300,14 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
-
 ### pufferfish
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-
 ### salmon
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-
 ### skeleton
 * ridable
     - **default**: false
@@ -1416,7 +1315,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### slime
 * ridable
     - **default**: false
@@ -1424,12 +1322,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-
 ### tropical_fish
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-
 ### turtle
 * ridable
     - **default**: false
@@ -1440,7 +1336,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
-
 ### vex
 * ridable
     - **default**: false
@@ -1451,53 +1346,42 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
-
+	
 ## gameplay-mechanics
 
 ### use-better-mending
 - **default**: false
 - **description**: Set to true for mending enchantment to always repair the most damaged equipment first
-
 ### disable-drops-on-cramming-death
 - **default**: false
 - **description**: Stops entities from dropping loot on death, if killed by cramming gamerule
-
 ### teleport-if-outside-border
 - **default**: false
 - **description**: Teleports you to spawn if you somehow get outside the world border
-
 ### totem-of-undying-works-in-inventory
 - **default**: false
 - **description**: Allows the totem of undying to work in your inventory, not just your offhand
-
 ### entities-pick-up-loot-bypass-mob-griefing
 - **default**: false
 - **description**: Mobs that can pick up loot will continue to pick up loot even if the `mobGriefing` gamerule is disabled
-
 ### fix-climbing-bypassing-cramming-rule
 - **default**: false
 - **description**: Stops entities from bypassing the cramming gamerule by climbing
-
 ### milk-cures-bad-omen
 - **default**: true
 - **description**: Allow players to drink milk to cure bad omen status effect
-
 ### save-projectiles-to-disk
 - **default**: true
 - **description**: Save projectile entities to the world/chunk so they can be reloaded later
-
 ### trident-loyalty-void-return-height
 - **default**: 0.0
 - **description**: The void height at which a trident with loyalty will return to it's thrower. A value of 0.0 or higher disables this feature.
-
 ### void-damage-height
 - **default**: -64.0
 - **description**: Lower limit where void damage starts to happen
-
 ### entity-lifespan
 - **default**: 0
 - **description**: Disabled by default (0), Amount of ticks an entity will live before disappearing. Interacting with a player resets the timer
-
 ### silk-touch
 
 Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Permissions))
@@ -1532,12 +1416,10 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
         </table>
     * **description**: The lore of the spawner
 
-
 ### boat
 * eject-players-on-land
     - **default**: false
     - **description**: Boats should eject players when on land
-
 ### armorstand
 * step-height
     - **default**: 0.0
@@ -1548,7 +1430,6 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 * fix-nametags
     - **default**: false
     - **description**: Makes the name visible when using a Name Tag on an Armor Stand
-
 ### player
 * spawn-invulnerable-ticks
     * **default**: 60
@@ -1583,7 +1464,6 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
     * maximum
         - **default**: 100
         - **description**: Maximum amount of exp value to drop on death
-
 ### controllable-minecarts
 * enabled
     - **default**: false
@@ -1642,7 +1522,6 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 * fall-damage
     - **default**: true
     - **description**: Set to true to give fall damage to the player while in a minecart
-
 ### item
 
 * immune
@@ -1701,7 +1580,6 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
     * trident
         - **default**: 0
         - **description**: How much damage to deal to the elytra when trident riptide boost activates
-
 ### mob-spawning
 * village-cats
     - **default**: default
@@ -1718,11 +1596,9 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 * village-sieges
     - **default**: default
     - **description**: Set to true to spawn in the world that this option is a part of
-
 ### raid-cooldown-seconds
 - **default**: 0
 - **description**: How long you should wait before another raid can be initiated
-
 ### projectile-despawn-rates
 * dragon_fireball
     - **default**: -1
@@ -1763,19 +1639,15 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 * wither_skull
     - **default**: -1
     - **description**: The rate at which the projectile despawns. -1 means disabled
-
 ### entities-can-use-portals
 - **default**: true
 - **description**: Set to false to stop entities from being able to use portals
-
 ### persistent-tileentity-display-names-and-lore
 - **default**: false
 - **description**: Set to true to make TE's display names and lores persist after breaking (ex. named custom player heads retain their name)
-
 ### persistent-droppable-entity-display-names
 - **default**: false
 - **description**: Set to true to make entity's display names and lores persist after breaking (ex. named armor stands retain their name)
-
 ### infinity-bow
 * normal-arrows
     - **default**: true
@@ -1786,7 +1658,6 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 * tipped-arrows
     - **default**: false
     - **description**: Set to true to make the Infinity enchantment work on this arrow type
-
 ### daylight-cycle-ticks
 * daytime
     - **default**: 12000
@@ -1794,21 +1665,19 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 * nighttime
     - **default**: 12000
     - **description**: Set how long the nighttime cycle is ticked
-
 ### animal-breeding-cooldown-seconds
 - **default**: 0
 - **description**: Adds a cooldown to breeding animals per animal type
-
+	
 ## ridable-settings
 
 ### babies-are-ridable
 - **default**: true
 - **description**: Set to false to stop babies from being ridable
-
 ### untamed-tamables-are-ridable
 - **default**: true
 - **description**: Set to false to stop untamed tamables from being ridable
-
 ### use-night-vision
 - **default**: false
 - **description**: Set to true to give night vision to riders while on a ridable
+	
