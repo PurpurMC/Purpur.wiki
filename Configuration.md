@@ -20,10 +20,10 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [allow-water-placement-in-the-end](#allow-water-placement-in-the-end)
 * [dont-send-useless-entity-packets](#dont-send-useless-entity-packets)
 * [use-alternate-keepalive](#use-alternate-keepalive)
-* [fix-item-position-desync](#fix-item-position-desync)
 * [tps-catchup](#tps-catchup)
 * [server-mod-name](#server-mod-name)
 * [lagging-threshold](#lagging-threshold)
+* [disable-give-dropping](#disable-give-dropping)
 * [messages](#messages)
     * [afk-broadcast-away](#afk-broadcast-away)
     * [afk-broadcast-back](#afk-broadcast-back)
@@ -31,6 +31,7 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
     * [afk-tab-list-suffix](#afk-tab-list-suffix)
     * [ping-command-output](#ping-command-output)
     * [cannot-ride-mob](#cannot-ride-mob)
+    * [demo-command-output](#demo-command-output)
 * [blocks](#blocks)
     * [barrel](#barrel)
         * six-rows
@@ -78,6 +79,10 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [stonecutter](#stonecutter)
 * [no-tick](#no-tick)
 * [furnace](#furnace)
+* [chest](#chest)
+* [twisting_vines](#twisting_vines)
+* [weeping_vines](#weeping_vines)
+* [kelp](#kelp)
 
 </details>
     </li>
@@ -91,8 +96,6 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [ender_dragon](#ender_dragon)
 * [cave_spider](#cave_spider)
 * [endermite](#endermite)
-* [iron_golem](#iron_golem)
-* [trader_llama](#trader_llama)
 * [mooshroom](#mooshroom)
 * [polar_bear](#polar_bear)
 * [vindicator](#vindicator)
@@ -136,7 +139,6 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [husk](#husk)
 * [spider](#spider)
 * [sheep](#sheep)
-* [llama](#llama)
 * [ravager](#ravager)
 * [pig](#pig)
 * [witch](#witch)
@@ -158,7 +160,6 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [parrot](#parrot)
 * [pufferfish](#pufferfish)
 * [salmon](#salmon)
-* [skeleton](#skeleton)
 * [slime](#slime)
 * [tropical_fish](#tropical_fish)
 * [turtle](#turtle)
@@ -181,7 +182,6 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [entities-pick-up-loot-bypass-mob-griefing](#entities-pick-up-loot-bypass-mob-griefing)
 * [fix-climbing-bypassing-cramming-rule](#fix-climbing-bypassing-cramming-rule)
 * [milk-cures-bad-omen](#milk-cures-bad-omen)
-* [save-projectiles-to-disk](#save-projectiles-to-disk)
 * [trident-loyalty-void-return-height](#trident-loyalty-void-return-height)
 * [void-damage-height](#void-damage-height)
 * [entity-lifespan](#entity-lifespan)
@@ -201,6 +201,8 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [infinity-bow](#infinity-bow)
 * [daylight-cycle-ticks](#daylight-cycle-ticks)
 * [animal-breeding-cooldown-seconds](#animal-breeding-cooldown-seconds)
+* [projectile-damage](#projectile-damage)
+* [entity-left-handed-chance](#entity-left-handed-chance)
 
 </details>
     </li>
@@ -258,15 +260,6 @@ Global settings affect all worlds on the server as well as the core server funct
 * **default**: false
 * **description**: Uses a different approach to keepalive ping timeouts. Enabling this sends a keepalive packet once per second to a player, and only kicks for timeout if none of them were responded to in 30 seconds. Responding to any of them in any order will keep the player connected. AKA, it won't kick your players because 1 packet gets dropped somewhere along the lines
 	
-## fix-item-position-desync
-
-* **default**: false
-* **description**: Update item positions according to the rounding the client does
-
-| ⚠️**Warning**⚠️ |
-| ----------- |
-| The `fix-item-position-desync` option is highly experimental! Only enable this if you are feeling brave |
-	
 ## tps-catchup
 
 * **default**: true
@@ -284,6 +277,10 @@ Global settings affect all worlds on the server as well as the core server funct
 * **default**: 19.0
 * **description**: Purpur keeps track of when it is lagging in order to have the ability to change behaviors accordingly. This value is that threshold when you want to consider the server to be lagging. Right now this is only used for mob.villager.brain-ticks setting
 	
+## disable-give-dropping
+* **default**: false
+* **description**: Set to true to disable the /give command from dropping items on the floor when a player's inventory is full
+	
 ## messages
 
 ### afk-broadcast-away
@@ -293,10 +290,10 @@ Global settings affect all worlds on the server as well as the core server funct
 * **default**: §e§o%s is no longer AFK
 * **description**: This is the message that gets broadcasted when a user is no longer AFK (must have `player-idle-timeout` set greater than 0 & [kick-if-idle](#kick-if-idle) set as false)
 ### afk-tab-list-prefix
-* **default**: '[AFK] '
+* **default**: "[AFK] "
 * **description**: The prefix that shows up on the playerlist behind someone's name when they're AFK
 ### afk-tab-list-suffix
-* **default**: ''
+* **default**: ""
 * **description**: The suffix that shows up on the playerlist behind someone's name when they're AFK
 ### ping-command-output
 * **default**: §a%s's ping is %sms
@@ -304,6 +301,10 @@ Global settings affect all worlds on the server as well as the core server funct
 ### cannot-ride-mob
 * **default**: §cYou cannot mount that mob
 * **description**: Message that shows when someone tries to mount a mob they're not allowed to.
+### demo-command-output
+Requires the `bukkit.command.demo` permission ([Permissions](Permissions))
+* **default**: §a%s has been shown the demo screen
+* **description**: Message that shows when the demo screen is enabled for a user using the `/demo` command.
 	
 ## blocks
 
@@ -394,6 +395,7 @@ Global settings affect all worlds on the server as well as the core server funct
 World settings are on a per-world basis. The child-node <code>default</code> is used for all worlds that do not have their own specific settings
 
 ## blocks
+
 
 ### turtle_egg
 * break-from-exp-orbs
@@ -494,6 +496,28 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * infinite-fuel
     - **default**: false
     - **description**: Allows the furnace to be infinitely powered by lava placed underneath it
+### chest
+* open-with-solid-block-on-top
+    - **default**: false
+    - **description**: Allows for chests to open even with a solid block on top
+### twisting_vines
+* growth-modifier
+    - **default**: 0.10
+    - **description**: Changes the rate of growth of the vine
+* max-growth-age
+    - **default**: 25
+    - **description**: The max growth age that the plant can grow
+### weeping_vines
+* growth-modifier
+    - **default**: 0.10
+    - **description**: Changes the rate of growth of the vine
+* max-growth-age
+    - **default**: 25
+    - **description**: The max growth age that the plant can grow
+### kelp
+* max-growth-age
+    - **default**: 25
+    - **description**: The max growth age that the plant can grow
 	
 ## mobs
 
@@ -504,9 +528,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * always-drop-full-exp
     - **default**: false
     - **description**: When true all valid ender dragon deaths will drop the full amount of experience orbs as if it were the first dragon death
-* max-health
-    - **default**: 200.0
-    - **description**: Modify the ender dragon's max health
+* attributes
+    * max_health
+        - **default**: 200.0
+        - **description**: Max health attribute
 ### cave_spider
 * ridable
     - **default**: false
@@ -514,6 +539,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 12.0
+        - **description**: Max health attribute
 ### endermite
 * ridable
     - **default**: false
@@ -521,39 +550,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-### iron_golem
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* can-swim
-    - **default**: false
-    - **description**: Set whether iron golems can swim or not
-### trader_llama
-* ridable
-    - **default**: false
-    - **description**: Makes this mob mountable and WASD controllable. Trader llama's must be tamed to be WASD controllable. Being saddled (carpet) is not a requirement since it technically always has a carpet.
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-### illusioner
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
-* max-health
-    - **default**: 32.0
-    - **description**: Max health attribute
-* movement-speed
-    - **default**: 0.5
-    - **description**: Movement speed attribute
-* follow-range
-    - **default**: 18.0
-    - **description**: Follow range attribute
+* attributes
+    * max_health
+        - **default**: 8.0
+        - **description**: Max health attribute
 ### mooshroom
 * ridable
     - **default**: false
@@ -564,6 +564,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### polar_bear
 * ridable
     - **default**: false
@@ -572,11 +576,15 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
 * breedable-item
-    - **default**: ''
+    - **default**: ""
     - **description**: Item to tempt/feed polar bears and make them breed
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 30.0
+        - **description**: Max health attribute
 ### vindicator
 * ridable
     - **default**: false
@@ -588,6 +596,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * spawn-chance
         - **default**: 0.0
         - **description**: Percent chance (0.0 - 1.0) a vindicator named "Johnny" will spawn instead of a vindicator
+* attributes
+    * max_health
+        - **default**: 24.0
+        - **description**: Max health attribute
 ### zombie_horse
 * ridable
     - **default**: false
@@ -598,6 +610,28 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * spawn-chance
     - **default**: 0.0
     - **description**: Percent chance (0.0 - 1.0) a zombie horse will spawn instead of a skeleton horse (natural spawns during thunderstorms)
+* attributes
+    * max_health
+        * min
+            - **default**: 15.0
+            - **description**: Min health attribute
+        * max
+            - **default**: 15.0
+            - **description**: Max health attribute
+    * jump_strength
+        * min
+            - **default**: 0.4
+            - **description**: Min jump_strength attribute
+        * max
+            - **default**: 1.0
+            - **description**: Max jump_strength attribute
+    * movement_speed
+        * min
+            - **default**: 0.2
+            - **description**: Min movement_speed attribute
+        * max
+            - **default**: 0.2
+            - **description**: Max movement_speed attribute
 ### wither
 * ridable
     - **default**: false
@@ -608,15 +642,16 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
-* max-health
-    - **default**: 300.0
-    - **description**: Max health of the wither
 * health-regen-amount
     - **default**: 1.0
     - **description**: The regen amount of the wither
 * health-regen-delay
     - **default**: 20
     - **description**: How long to delay the health regen
+* attributes
+    * max_health
+        - **default**: 300.0
+        - **description**: Max health attribute
 ### wither_skeleton
 * ridable
     - **default**: false
@@ -627,6 +662,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * takes-wither-damage
     * **default**: false
     * **description**: Allows wither skeletons to receive the wither effect (from wither roses, etc)
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
 ### zombie_villager
 * ridable
     - **default**: false
@@ -634,19 +673,23 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
-* reset-reputation-when-cured
-    - **default**: false
-    - **description**: Makes the zombie villager reset it's reputation when cured
 * jockey
     * only-babies
         - **default**: true
         - **description**: Only babies can ride chickens
     * chance
         - **default**: 0.05
-        - **description**: Chance of riding a chicken when spawned
+        - **description**: Percent chance (0.0 - 1.0) of riding a chicken when spawned
     * try-existing-chickens
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
+    * spawn_reinforcements
+        - **default**: 0.1
+        - **description**: Percent chance (0.0 - 1.0) this mob will spawn reinforcements
 ### wandering_trader
 * ridable
     - **default**: false
@@ -660,6 +703,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * follow-emerald-blocks
     - **default**: false
     - **description**: Villagers will be tempted by emerald blocks and follow players holding them
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
 ### silverfish
 * ridable
     - **default**: false
@@ -667,6 +714,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 8.0
+        - **description**: Max health attribute
 ### zombified_piglin
 * ridable
     - **default**: false
@@ -674,17 +725,32 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* count-as-player-kill-when-angry
+    - **default**: true
+    - **description**: Set to false to stop zombified piglins from dropping XP if they were angered (but not killed) by a player
 * jockey
     * only-babies
         - **default**: true
         - **description**: Only babies can ride chickens
     * chance
         - **default**: 0.05
-        - **description**: Chance of riding a chicken when spawned
+        - **description**: Percent chance (0.0 - 1.0) of riding a chicken when spawned
     * try-existing-chickens
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
+    * spawn_reinforcements
+        - **default**: 0.0
+        - **description**: Percent chance (0.0 - 1.0) this mob will spawn reinforcements
 ### snow_golem
+The formula used to determine the amount of ticks between shots is:
+    `((sqrt(distanceToTarget) / attack-distance) / snow-ball-modifier) * (max-shoot-interval-ticks - min-shoot-interval-ticks) + min-shoot-interval-ticks`
+
+If `min-shoot-interval-ticks` and `max-shoot-interval-ticks` are both set to
+0, snow golems won't shoot any snowballs.
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
@@ -700,6 +766,22 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * pumpkin-can-be-added-back
     - **default**: false
     - **description**: Control if pumpkins can be placed back onto snowmen
+* min-shoot-interval-ticks
+    - **default**: 20
+    - **description**: Min amount of interval ticks that get shot
+* max-shoot-interval-ticks
+    - **default**: 20
+    - **description**: Max amount of interval ticks that get shot
+* snow-ball-modifier
+    - **default**: 10.0
+    - **description**: The modifier value of snow-ball projectiles
+* attack-distance
+    - **default**: 1.25
+    - **description**: Control if pumpkins can be placed back onto snowmen
+* attributes
+    * max_health
+        - **default**: 4.0
+        - **description**: Max health attribute
 ### skeleton_horse
 * can-swim
     - **default**: false
@@ -707,6 +789,28 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: true
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        * min
+            - **default**: 15.0
+            - **description**: Min health attribute
+        * max
+            - **default**: 15.0
+            - **description**: Max health attribute
+    * jump_strength
+        * min
+            - **default**: 0.4
+            - **description**: Min jump_strength attribute
+        * max
+            - **default**: 1.0
+            - **description**: Max jump_strength attribute
+    * movement_speed
+        * min
+            - **default**: 0.2
+            - **description**: Min movement_speed attribute
+        * max
+            - **default**: 0.2
+            - **description**: Max movement_speed attribute
 ### phantom
 * ridable
     - **default**: false
@@ -729,6 +833,9 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * burn-in-daylight
     - **default**: true
     - **description**: Whether phantoms burn in daylight or not
+* flames-on-swoop
+    - **default**: false
+    - **description**: Set to true for phantoms to shoot flames on swoop
 * ignore-players-with-torch
     - **default**: false
     - **description**: Whether phantoms avoid players with a torch in their hand
@@ -772,6 +879,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
         * max
             - **default**: -1
             - **description**: Maximum number of phantoms to spawn per attempt (Use -1 to base this off of world difficulty)
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
 ### chicken
 * ridable
     - **default**: false
@@ -785,6 +896,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 4.0
+        - **description**: Max health attribute
 ### creeper
 * ridable
     - **default**: false
@@ -797,7 +912,11 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     - **description**: Makes this mob able to grief
 * naturally-charged-chance
     - **default**: 0.0
-    - **description**: Chance creepers are charged (powered) when spawning (0.0 - 1.0)
+    - **description**: Percent chance (0.0 - 1.0) creepers are charged (powered) when spawning
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### donkey
 * ridable-in-water
     - **default**: false
@@ -805,6 +924,28 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        * min
+            - **default**: 15.0
+            - **description**: Min health attribute
+        * max
+            - **default**: 30.0
+            - **description**: Max health attribute
+    * jump_strength
+        * min
+            - **default**: 0.5
+            - **description**: Min jump strength attribute
+        * max
+            - **default**: 0.5
+            - **description**: Max jump strength attribute
+    * movement_speed
+        * min
+            - **default**: 0.175
+            - **description**: Min movement speed attribute
+        * max
+            - **default**: 0.175
+            - **description**: Max movement speed attribute
 ### cow
 * ridable
     - **default**: false
@@ -818,6 +959,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### enderman
 * ridable
     - **default**: false
@@ -828,6 +973,13 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * allow-griefing
     - **default**: true
     - **description**: Makes this mob able to grief
+* can-despawn-with-held-block
+    - **default**: false
+    - **description**: Makes the enderman despawn even if it's holding a block
+* attributes
+    * max_health
+        - **default**: 40.0
+        - **description**: Max health attribute
 ### evoker
 * ridable
     - **default**: false
@@ -835,6 +987,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 24.0
+        - **description**: Max health attribute
 ### drowned
 * ridable
     - **default**: false
@@ -848,10 +1004,17 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
         - **description**: Only babies can ride chickens
     * chance
         - **default**: 0.05
-        - **description**: Chance of riding a chicken when spawned
+        - **description**: Percent chance (0.0 - 1.0) of riding a chicken when spawned
     * try-existing-chickens
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
+    * spawn_reinforcements
+        - **default**: 0.1
+        - **description**: Percent chance (0.0 - 1.0) this mob will spawn reinforcements
 ### pillager
 * ridable
     - **default**: false
@@ -859,6 +1022,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 24.0
+        - **description**: Max health attribute
 ### fox
 * ridable
     - **default**: false
@@ -872,6 +1039,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### giant
 * ridable
     - **default**: false
@@ -885,9 +1056,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * jump-height
     - **default**: 1.0
     - **description**: Jump height modifier. Default value of 1.0 makes giants jump about as high as their waist
-* max-health
-    - **default**: 100.0
-    - **description**: Max health attribute
 * movement-speed
     - **default**: 0.5
     - **description**: Movement speed attribute
@@ -900,6 +1068,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * have-hostile-ai
     - **default**: false
     - **description**: Control if giant zombies have hostile AI also
+* attributes
+    * max_health
+        - **default**: 100.0
+        - **description**: Max health attribute
 ### hoglin
 * ridable
     - **default**: false
@@ -910,6 +1082,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 40.0
+        - **description**: Max health attribute
 ### squid
 * ridable
     - **default**: false
@@ -923,6 +1099,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * can-fly
     - **default**: false
     - **description**: Makes it so squids can fly, Oh my!
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### villager
 * ridable
     - **default**: false
@@ -948,6 +1128,19 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * can-breed
     - **default**: true
     - **description**: Whether villagers can breed or not
+* clerics-farm-warts
+    - **default**: false
+    - **description**: Set to true for clerics to farm nether wart
+* cleric-wart-farmers-throw-warts-at-villagers
+    - **default**: true
+    - **description**: Set to false for clerics to not throw nether wart at other villagers
+* lobotomize
+    * enabled
+        - **default**: false
+        - **description**: Lobotomizes the villager if it cannot move (Does not disable trading)
+    * check-interval
+        - **default**: 60
+        - **description**: The interval in ticks to check if a villager is lobotomized 
 * spawn-iron-golem
     * radius
         * **default**: 0
@@ -955,6 +1148,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * limit
         * **default**: 0
         * **description**: Maximum amount of iron golems villagers can spawn in configured radius
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
 ### mule
 * ridable-in-water
     - **default**: false
@@ -962,6 +1159,28 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        * min
+            - **default**: 15.0
+            - **description**: Min health attribute
+        * max
+            - **default**: 30.0
+            - **description**: Max health attribute
+    * jump_strength
+        * min
+            - **default**: 0.5
+            - **description**: Min jump strength attribute
+        * max
+            - **default**: 0.5
+            - **description**: Max jump strength attribute
+    * movement_speed
+        * min
+            - **default**: 0.175
+            - **description**: Min movement speed attribute
+        * max
+            - **default**: 0.175
+            - **description**: Max movement speed attribute
 ### wolf
 * ridable
     - **default**: false
@@ -969,9 +1188,19 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* milk-cures-rabid-wolves
+    - **default**: true
+    - **description**: Set to false for rabid wolves to not be cured by milk
+* spawn-rabid-chance
+    - **default**: 0.0
+    - **description**: Percent chance (0.0 - 1.0) that a wolf will spawn as rabid
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 8.0
+        - **description**: Max health attribute
 ### zoglin
 * ridable
     - **default**: false
@@ -979,6 +1208,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 40.0
+        - **description**: Max health attribute
 ### ocelot
 * ridable
     - **default**: false
@@ -989,6 +1222,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### shulker
 * ridable
     - **default**: false
@@ -996,6 +1233,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 30.0
+        - **description**: Max health attribute
 ### horse
 * ridable-in-water
     - **default**: false
@@ -1003,6 +1244,28 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        * min
+            - **default**: 15.0
+            - **description**: Min health attribute
+        * max
+            - **default**: 30.0
+            - **description**: Max health attribute
+    * jump_strength
+        * min
+            - **default**: 0.4
+            - **description**: Min jump strength attribute
+        * max
+            - **default**: 1.0
+            - **description**: Max jump strength attribute
+    * movement_speed
+        * min
+            - **default**: 0.1125
+            - **description**: Min movement speed attribute
+        * max
+            - **default**: 0.3375
+            - **description**: Max movement speed attribute
 ### piglin
 * ridable
     - **default**: false
@@ -1010,6 +1273,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 16.0
+        - **description**: Max health attribute
 ### piglin_brute
 * ridable
     - **default**: false
@@ -1017,6 +1284,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 50.0
+        - **description**: Max health attribute
 ### skeleton
 * ridable
     - **default**: false
@@ -1024,6 +1295,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 8.0
+        - **description**: Max health attribute
 ### stray
 * ridable
     - **default**: false
@@ -1031,6 +1306,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
 ### panda
 * ridable
     - **default**: false
@@ -1041,6 +1320,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
 ### strider
 * ridable
     - **default**: false
@@ -1048,9 +1331,16 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* give-saddle-back
+    - **default**: false
+    - **description**: Shift and right-click a pig with a saddle on it's back to remove it with this option enabled
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
 ### rabbit
 * spawn-killer-rabbit-chance
     - **default**: 0.0
@@ -1061,6 +1351,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 3.0
+        - **description**: Max health attribute
 ### husk
 * ridable
     - **default**: false
@@ -1074,10 +1368,17 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
         - **description**: Only babies can ride chickens
     * chance
         - **default**: 0.05
-        - **description**: Chance of riding a chicken when spawned
+        - **description**: Percent chance (0.0 - 1.0) of riding a chicken when spawned
     * try-existing-chickens
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
+    * spawn_reinforcements
+        - **default**: 0.1
+        - **description**: Percent chance (0.0 - 1.0) this mob will spawn reinforcements
 ### spider
 * ridable
     - **default**: false
@@ -1085,6 +1386,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 16.0
+        - **description**: Max health attribute
 ### sheep
 * ridable
     - **default**: false
@@ -1095,6 +1400,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 8.0
+        - **description**: Max health attribute
 ### ravager
 * ridable
     - **default**: false
@@ -1102,6 +1411,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 100.0
+        - **description**: Max health attribute
 ### pig
 * ridable
     - **default**: false
@@ -1115,6 +1428,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### witch
 * ridable
     - **default**: false
@@ -1122,6 +1439,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 26.0
+        - **description**: Max health attribute
 ### zombie
 * ridable
     - **default**: false
@@ -1135,13 +1456,20 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
         - **description**: Only babies can ride chickens
     * chance
         - **default**: 0.05
-        - **description**: Chance of riding a chicken when spawned
+        - **description**: Percent chance (0.0 - 1.0) of riding a chicken when spawned
     * try-existing-chickens
         - **default**: true
         - **description**: Scan for existing chickens to spawn on
 * aggressive-towards-villager-when-lagging
     - **default**: true
     - **description**: disable to stop zombie aggressiveness towards villagers when lagging
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
+    * spawn_reinforcements
+        - **default**: 0.1
+        - **description**: Percent chance (0.0 - 1.0) this mob will spawn reinforcements
 ### dolphin
 * ridable
     - **default**: false
@@ -1159,6 +1487,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * damage
         - **default**: 2.0
         - **description**: The damage of the dolphin spit
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### bat
 * ridable
     - **default**: false
@@ -1169,6 +1501,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
+* attributes
+    * max_health
+        - **default**: 6.0
+        - **description**: Max health attribute
 ### bee
 * ridable
     - **default**: false
@@ -1182,6 +1518,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### blaze
 * ridable
     - **default**: false
@@ -1192,6 +1532,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
+* attributes
+    * max_health
+        - **default**: 20.0
+        - **description**: Max health attribute
 ### cat
 * ridable
     - **default**: false
@@ -1212,14 +1556,26 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### cod
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
+* attributes
+    * max_health
+        - **default**: 3.0
+        - **description**: Max health attribute
 ### elder_guardian
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
+* attributes
+    * max_health
+        - **default**: 80.0
+        - **description**: Max health attribute
 ### ghast
 * ridable
     - **default**: false
@@ -1230,10 +1586,18 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
+* attributes
+    * max_health
+        - **default**: 10.0
+        - **description**: Max health attribute
 ### guardian
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
+* attributes
+    * max_health
+        - **default**: 30.0
+        - **description**: Max health attribute
 ### illusioner
 * ridable
     - **default**: false
@@ -1244,15 +1608,16 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * naturally-spawn
     - **default**: false
     - **description**: Control if illusioners naturally spawn in the game
-* max-health
-    - **default**: 32.0
-    - **description**: Max health attribute
 * movement-speed
     - **default**: 0.5
     - **description**: Movement speed attribute
 * follow-range
     - **default**: 18.0
     - **description**: Follow range attribute
+* attributes
+    * max_health
+        - **default**: 32.0
+        - **description**: Max health attribute
 ### iron_golem
 * ridable
     - **default**: false
@@ -1266,6 +1631,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * can-swim
     - **default**: false
     - **description**: Set whether iron golems can swim or not
+* attributes
+    * max_health
+        - **default**: 100.0
+        - **description**: Max health attribute
 ### llama
 * ridable
     - **default**: false
@@ -1276,6 +1645,28 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        * min
+            - **default**: 15.0
+            - **description**: Min health attribute
+        * max
+            - **default**: 30.0
+            - **description**: Max health attribute
+    * jump_strength
+        * min
+            - **default**: 0.5
+            - **description**: Min jump strength attribute
+        * max
+            - **default**: 0.5
+            - **description**: Max jump strength attribute
+    * movement_speed
+        * min
+            - **default**: 0.175
+            - **description**: Min movement speed attribute
+        * max
+            - **default**: 0.175
+            - **description**: Max movement speed attribute
 ### trader_llama
 * ridable
     - **default**: false
@@ -1283,6 +1674,28 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        * min
+            - **default**: 15.0
+            - **description**: Min health attribute
+        * max
+            - **default**: 30.0
+            - **description**: Max health attribute
+    * jump_strength
+        * min
+            - **default**: 0.5
+            - **description**: Min jump strength attribute
+        * max
+            - **default**: 0.5
+            - **description**: Max jump strength attribute
+    * movement_speed
+        * min
+            - **default**: 0.175
+            - **description**: Min movement speed attribute
+        * max
+            - **default**: 0.175
+            - **description**: Max movement speed attribute
 ### magma_cube
 * ridable
     - **default**: false
@@ -1290,6 +1703,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: "size * size"
+        - **description**: The Max health equation used to calculate the max health
 ### parrot
 * ridable
     - **default**: false
@@ -1300,21 +1717,26 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
+* attributes
+    * max_health
+        - **default**: 6.0
+        - **description**: Max health attribute
 ### pufferfish
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
+* attributes
+    * max_health
+        - **default**: 3.0
+        - **description**: Max health attribute
 ### salmon
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
-### skeleton
-* ridable
-    - **default**: false
-    - **description**: Makes this mob WASD controllable
-* ridable-in-water
-    - **default**: false
-    - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: 3.0
+        - **description**: Max health attribute
 ### slime
 * ridable
     - **default**: false
@@ -1322,10 +1744,18 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-in-water
     - **default**: false
     - **description**: Makes this mob ridable in water (it wont eject you)
+* attributes
+    * max_health
+        - **default**: "size * size"
+        - **description**: The Max health equation used to calculate the max health
 ### tropical_fish
 * ridable
     - **default**: false
     - **description**: Makes this mob WASD controllable
+* attributes
+    * max_health
+        - **default**: 3.0
+        - **description**: Max health attribute
 ### turtle
 * ridable
     - **default**: false
@@ -1336,6 +1766,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * breeding-delay-ticks
     - **default**: 6000
     - **description**: The amount of ticks to wait before being able to breed again
+* attributes
+    * max_health
+        - **default**: 30.0
+        - **description**: Max health attribute
 ### vex
 * ridable
     - **default**: false
@@ -1346,6 +1780,10 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 * ridable-max-y
     - **default**: 256
     - **description**: Maximum height this mob can fly to while being ridden
+* attributes
+    * max_health
+        - **default**: 14.0
+        - **description**: Max health attribute
 	
 ## gameplay-mechanics
 
@@ -1355,9 +1793,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 ### disable-drops-on-cramming-death
 - **default**: false
 - **description**: Stops entities from dropping loot on death, if killed by cramming gamerule
-### teleport-if-outside-border
-- **default**: false
-- **description**: Teleports you to spawn if you somehow get outside the world border
 ### totem-of-undying-works-in-inventory
 - **default**: false
 - **description**: Allows the totem of undying to work in your inventory, not just your offhand
@@ -1370,9 +1805,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
 ### milk-cures-bad-omen
 - **default**: true
 - **description**: Allow players to drink milk to cure bad omen status effect
-### save-projectiles-to-disk
-- **default**: true
-- **description**: Save projectile entities to the world/chunk so they can be reloaded later
 ### trident-loyalty-void-return-height
 - **default**: 0.0
 - **description**: The void height at which a trident with loyalty will return to it's thrower. A value of 0.0 or higher disables this feature.
@@ -1390,36 +1822,21 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
     * **default**: false
     * **description**: Makes it so you can silk touch spawners 
 * tools
-    * **default**: 
-        <table>
-            <tr>
-                <td>
-                    - minecraft:iron_pickaxe <br>
-                    - minecraft:golden_pickaxe <br>
-                    - minecraft:diamond_pickaxe <br>
-                    - minecraft:netherite_pickaxe <br>
-                </td>
-            </tr>
-        </table>
+    * **default**: <table><tr><td>- minecraft:iron_pickaxe <br>- minecraft:golden_pickaxe <br>- minecraft:diamond_pickaxe <br>- minecraft:netherite_pickaxe <br></td></tr></table>
     * **description**: Whitelist of tools that can silk touch spawners
 * spawner-name
     * **default**: Spawner
     * **description**: The name of the spawner
 * spawner-lore
-    * **default**:
-        <table>
-            <tr>
-                <td>
-                    - Spawns a {mob} <br>
-                </td>
-            </tr>
-        </table>
+    * **default**: <table><tr><td>- Spawns a {mob} <br></td></tr></table>
     * **description**: The lore of the spawner
-
 ### boat
 * eject-players-on-land
     - **default**: false
     - **description**: Boats should eject players when on land
+* do-fall-damage
+    - **default**: true
+    - **description**: Set to false for boats to not do fall damage to players
 ### armorstand
 * step-height
     - **default**: 0.0
@@ -1434,36 +1851,48 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 * spawn-invulnerable-ticks
     * **default**: 60
     * **description**: Gives you the ability to control how long a player is invulnerable when they first spawn in.
-
 * invulnerable-while-accepting-resource-pack
     * **default**: false
     * **description**: Sets the player as invulnerable while they download the resource pack.
-
 * idle-timeout
     * kick-if-idle
         - **default**: true
         - **description**: Kick players if they become idle (see server.properties for player-idle-timeout time)
-
     * tick-nearby-entities
         - **default**: true
         - **description**: Should entities tick normally when nearby players are afk. False will require at least 1 non-afk player in order to tick
-
     * count-as-sleeping
         - **default**: false
         - **description**: Should AFK players count as sleeping? (allows active players to skip night by sleeping, even if AFK players are not in bed)
-
     * update-tab-list
         - **default**: false
         - **description**: Should AFK players have their name updated in the tab list (puts `[AFK]` in front of their name)
-
 * exp-dropped-on-death
     * equation
         - **default**: expLevel * 7
         - **description**: How much exp to drop on death. Available NMS variables are `expLevel`, `expTotal`, and `exp`
-
     * maximum
         - **default**: 100
         - **description**: Maximum amount of exp value to drop on death
+* teleport-if-outside-border
+    - **default**: false
+    - **description**: Teleports you to spawn if you somehow get outside the world border
+* netherite-fire-resistance
+    * duration
+        - **default**: 0
+        - **description**: Set how long the fire resistance lasts. Set to 0 to disable
+    * amplifier
+        - **default**: 0
+        - **description**: Set the amplifier for the fire resistance effect
+    * ambient
+        - **default**: false
+        - **description**: Set to true for the particle effects to be less intrusive on the screen
+    * show-particles
+        - **default**: false
+        - **description**: Set to true for the fire resistance potion effect to show particles
+    * show-icon
+        - **default**: true
+        - **description**: Set to false for the fire resistance effect to not display it's icon
 ### controllable-minecarts
 * enabled
     - **default**: false
@@ -1668,6 +2097,13 @@ Requires perms `purpur.drop.spawner` & `purpur.place.spawner` ([Permissions](Per
 ### animal-breeding-cooldown-seconds
 - **default**: 0
 - **description**: Adds a cooldown to breeding animals per animal type
+### projectile-damage
+* snowball
+    - **default**: -1
+    - **description**: Set how much damage a snowball does (-1 will make damage be 3 for blazes & 0 for all other entities which is default)
+### entity-left-handed-chance
+- **default**: 0.05
+- **description**: Percent chance (0.0 - 1.0) an entity will spawn left-handed
 	
 ## ridable-settings
 

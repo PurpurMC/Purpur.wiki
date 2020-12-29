@@ -31,6 +31,9 @@ By default **all** of these permissions are for OP users only. Any other users w
     Hold spacebar while not moving to charge the toggle. Instead of blowing up the powered
     state will toggle on or off.
 
+* **bukkit.command.demo**
+    - Allows the use of the /demo command.
+
 * **purpur.debug.f3n**
     - Allows the use of the F3+N debug hotkey to swap gamemodes.
     Player must have this perm _and_ the gamemode perm for it to work.
