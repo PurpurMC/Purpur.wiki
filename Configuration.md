@@ -70,7 +70,6 @@ If you want information on settings in paper.yml, spigot.yml, and bukkit.yml you
 * [respawn_anchor](#respawn_anchor)
 * [sign](#sign)
 * [lava](#lava)
-* [bamboo](#bamboo)
 * [bed](#bed)
 * [farmland](#farmland)
 * [spawner](#spawner)
@@ -446,13 +445,6 @@ World settings are on a per-world basis. The child-node <code>default</code> is 
     * not-nether
         - **default**: 30
         - **description**: Delay in ticks between physics/flowing (lower is faster)
-### bamboo
-* max-height:
-    - **default**: 16
-    - **description**: Maximum height bamboo may grow to
-* small-height:
-    - **default**: 10
-    - **description**: Maximum height bamboo may be small thickness
 ### bed
 * explode
     - **default**: true
