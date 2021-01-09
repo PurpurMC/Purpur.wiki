@@ -1,1 +1,1 @@
-Our main presence is on Discord. You can use the following link to join it. https://discord.gg/mtAAnkk
+Our main presence is on Discord. You can use the following link to join it. http://purpur.pl3x.net/discord
